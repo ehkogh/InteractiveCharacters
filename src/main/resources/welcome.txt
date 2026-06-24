@@ -1,0 +1,15 @@
+Hi there! Thank you for using Interactive Characters.
+
+This has been a passion project of mine since February 2026, and I'm excited to finally share it with everyone.
+
+My goal was simple: make it easy to create interesting NPCs without needing to learn ECS, the JSON Asset Editor, or all of their quirks. Whether you're making a shopkeeper, a quest giver, or an entire cast of characters, I wanted the process to be as straightforward as possible.
+
+Interactive Characters is designed to be extensible, and there's plenty more I'd like to add in the future. If you find bugs, have ideas for features, or think something could be improved, I'd love to hear about it.
+
+You can use /ic guide to learn more about everything the mod offers.
+
+Most importantly, I hope you have fun creating.
+
+Thank you for being here for the very first public release of Interactive Characters.
+
+- ehko, <3

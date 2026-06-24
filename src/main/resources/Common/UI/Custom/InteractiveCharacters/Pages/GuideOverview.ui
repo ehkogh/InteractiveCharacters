@@ -1,0 +1,13 @@
+$Common = "../../Common.ui";
+
+Group { LayoutMode: Top;
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Interactive Characters turns any NPC into an interactive character. You attach triggers to an NPC, and each trigger runs a graph of nodes that can talk, move, give items, run commands, play animations, set variables, do math, and more."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Workflow"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "0. Get the editor tool with /ic tool (see the Commands topic for all commands)."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "1. Right-click an NPC with the editor tool - it's now an Interactive Character."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "2. Identity tab: set its name, model, scale, and movement mode."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "3. Interactions tab: add a trigger (Use / Proximity / Loop)."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "4. Build the trigger's node graph - add nodes, wire each node's \"continue to\"."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "5. Save, then test it in-world."; }
+}

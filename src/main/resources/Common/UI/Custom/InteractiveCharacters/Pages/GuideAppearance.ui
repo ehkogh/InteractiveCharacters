@@ -1,0 +1,15 @@
+$Common = "../../Common.ui";
+
+Group { LayoutMode: Top;
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "The player dialogue box is built from an editable .ui file. Server admins can restyle it with no recompiling, and apply changes live."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Where"; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "On first run the plugin writes an editable copy to its data folder at UI/DialoguePage.ui. Edit it with any text editor, then run /ic uireload to push your edits live to everyone instantly, no restart."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "What you can change"; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "The whole dialogue box look: position, size, colors, fonts, the speaker and body text styling, and the choice buttons."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Keep the ids intact"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "The plugin fills elements by id, so keep the ids it sets: Speaker, Body, Hint, Overlay, and Choice0 to Choice5. Colors, fonts, sizes, anchors, and layout are all yours."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "If the file's syntax breaks, the dialogue stops rendering. Fix it and /ic uireload again, or delete the file to regenerate the shipped default."; }
+}

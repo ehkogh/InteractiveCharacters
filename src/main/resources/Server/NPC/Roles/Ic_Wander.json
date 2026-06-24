@@ -1,0 +1,39 @@
+{
+  "Comment": "Interactive Characters — autonomous wander role. A small built-in brain that roams on its own (wander a few seconds, pause, repeat) entirely inside the engine's role tick — no loop trigger / node driving needed, so it's cheap for ambient roaming NPCs. Assign it as a movement mode from the editor.",
+  "Type": "Generic",
+  "Appearance": "Mannequin",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 2,
+      "Gravity": 10,
+      "MaxFallSpeed": 20,
+      "Acceleration": 10,
+      "MaxClimbHeight": 1
+    }
+  ],
+  "MaxHealth": { "Compute": "MaxHealth" },
+  "Parameters": {
+    "MaxHealth": { "Value": 100, "Description": "Max health for the NPC" }
+  },
+  "Instructions": [
+    {
+      "Continue": true,
+      "Instructions": [
+        {
+          "Sensor": { "Type": "Any" },
+          "Tag": "wander",
+          "BodyMotion": {
+            "Type": "Sequence",
+            "Looped": true,
+            "Motions": [
+              { "Type": "Timer", "Time": [ 4, 7 ], "Motion": { "Type": "Wander" } },
+              { "Type": "Timer", "Time": [ 3, 6 ], "Motion": { "Type": "Nothing" } }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "NameTranslationKey": "server.npcRoles.Ic_Wander.name"
+}

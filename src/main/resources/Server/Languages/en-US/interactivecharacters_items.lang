@@ -1,0 +1,4 @@
+editor_tool.name=Character Editor Tool
+editor_tool.desc=Right-click an NPC to view and edit its interactions.
+debug_tool.name=Entity Debug Tool
+debug_tool.desc=Right-click an NPC to toggle debug overlays (interaction radii).

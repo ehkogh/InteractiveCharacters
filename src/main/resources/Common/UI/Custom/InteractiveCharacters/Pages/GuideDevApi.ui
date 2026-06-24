@@ -1,0 +1,88 @@
+$Common = "../../Common.ui";
+$CV = "CodeViewer.ui";
+
+Group { LayoutMode: Top;
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Interactive Characters exposes a small Java API so other plugins can add their own node types, fire triggers, and read/write variables. Depend on the plugin, then call these from your own setup()."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "Public API: dev.ehko.interactivecharacters.module (node types), .trigger (triggers), and .api (the node context + IcVariables)."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Worked example: an arena NPC that rewards kills. Your plugin contributes a Pay node and an On Kill trigger; the admin composes them in-game (On Kill -> Pay 10 -> Dialogue \"Nice kill!\") with no glue code."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Custom node type"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Implement NodeModule - the same interface the built-in nodes use - and it can call your own plugin's code (the whole point). It shows in the editor's Add-node picker, renders its fields, saves, and runs like a built-in. run() returns the next node id (node.next() for the configured one)."; }
+    Group #Code0 {
+        $CV.@CodeBlock {
+            @Code = "// A node type is one class - and it can call your OWN plugin's code:
+public final class PayModule implements NodeModule {
+    public String type()  { return \"pay\"; }
+    public String label() { return \"Pay player\"; }
+    public String color() { return \"#F0C040\"; }
+    public String icon()  { return \"Cloth_Block_Wool_Yellow\"; }
+    public String description() { return \"Deposit coins into the player's balance.\"; }
+    public List<ModuleField> fields() {
+        return List.of(ModuleField.text(\"amount\", \"Amount\", \"10\"));
+    }
+    public String run(NodeContext ctx, NodeView node) {
+        MyEconomy.deposit(ctx.playerId(), node.i(\"amount\", 10)); // your code
+        return node.next();   // continue to the configured next node
+    }
+}
+// In setup(): ModuleRegistry.register(new PayModule());";
+        }
+    }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Inside a node (NodeContext)"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "The ctx your run() receives reads + writes variables in any scope (player / character / global / temp), expands placeholders, and runs the same effects the built-in nodes use."; }
+    Group #Code1 {
+        $CV.@CodeBlock {
+            @Code = "// Variables - scope is \"player\", \"character\", \"global\", or \"temp\":
+String quest = ctx.getVar(\"player\", \"quest\");
+ctx.setVar(\"player\", \"quest\", \"started\");
+ctx.addVar(\"player\", \"gold\", 50);      // numeric add (negative subtracts)
+ctx.setVar(\"temp\", \"roll\", \"7\");        // temp = scratch, this run only
+
+// Effects:
+ctx.giveItem(\"Apple\", 3);
+ctx.playAnimation(\"Wave\", \"Status\");
+ctx.runCommand(\"say hi\", true);          // true = run as the server
+
+// Placeholders:
+String line = ctx.expand(\"You have %player:gold% gold.\");";
+        }
+    }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Custom trigger type"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Implement TriggerModule so On Kill shows in the trigger picker, then fire it from your own events - the NPC's On Kill graph (the admin's Pay + Dialogue) runs. Entry rules still gate it."; }
+    Group #Code2 {
+        $CV.@CodeBlock {
+            @Code = "// A trigger your plugin fires from its own events:
+public final class OnKillTrigger implements TriggerModule {
+    public String type()  { return \"on_kill\"; }
+    public String label() { return \"On Kill\"; }
+    public String color() { return \"#D9534F\"; }
+    public String icon()  { return \"Cloth_Block_Wool_Red\"; }
+    public String description() { return \"Runs when the player gets a kill near this NPC.\"; }
+}
+// In setup(): TriggerRegistry.register(new OnKillTrigger());
+
+// In your kill listener, run the NPC's On Kill graph for the killer:
+InteractiveCharactersPlugin.getInstance()
+    .fireTriggers(store, npcRef, \"on_kill\", killer);";
+        }
+    }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Variables outside a node"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Read or write the persisted scopes (player / character / global) from anywhere - your own commands, events, or schedulers - with no interaction running. It's the same storage NPC graphs use. (temp is node-only.)"; }
+    Group #Code3 {
+        $CV.@CodeBlock {
+            @Code = "// No node context needed - keyed by UUID:
+IcVariables.setPlayer(playerUuid, \"gold\", \"100\");
+IcVariables.addPlayer(playerUuid, \"gold\", 50);        // now 150
+String gold = IcVariables.getPlayer(playerUuid, \"gold\");
+
+IcVariables.setCharacter(store, npcRef, \"mood\", \"happy\"); // per-NPC, by entity
+IcVariables.setGlobal(\"event\", \"halloween\");          // server-wide
+IcVariables.clearGlobal(\"event\");";
+        }
+    }
+
+    Label { Anchor: (Top: 8, Bottom: 4); Style: (FontSize: 12, TextColor: #6E7C92, Wrap: true); Text: "Built-in node + trigger type ids are reserved - pick a unique id for your own."; }
+}

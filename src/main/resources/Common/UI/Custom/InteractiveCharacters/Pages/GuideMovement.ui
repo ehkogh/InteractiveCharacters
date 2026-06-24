@@ -1,0 +1,15 @@
+$Common = "../../Common.ui";
+
+Group { LayoutMode: Top;
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "An NPC moves only if its role is running the path-following \"legs.\" Set the movement mode on the Identity tab."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Movement modes"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Original - the entity's own AI (its default behaviour)."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Controllable - follows paths you set with Navigate (forced nav)."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Wander - roams on its own."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Navigate"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "The Navigate node needs Controllable mode. It can go forward, or to a position / the player / a trigger volume. Speed: walk / run / sprint."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Pair Navigate with a Loop trigger for continuous patrolling / chasing."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "The Set role node flips the mode at runtime - e.g. a trigger that switches the NPC to Controllable, then navigates it."; }
+}

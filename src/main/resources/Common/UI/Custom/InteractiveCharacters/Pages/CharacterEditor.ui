@@ -1,0 +1,1023 @@
+$Common = "../../Common.ui";
+
+Group {
+    Anchor: (Full: 0);
+    LayoutMode: Top;
+
+    Group {
+        Anchor: (Height: 74);
+        Background: #202D3E(0.97);
+        OutlineColor: #2A3A55;
+        OutlineSize: 1;
+        LayoutMode: CenterMiddle;
+
+        Group {
+            Anchor: (Width: 1064, Height: 48);
+            LayoutMode: Left;
+            Group { FlexWeight: 1; LayoutMode: Top;
+                Label #InfoModel { Anchor: (Height: 30); Style: (FontSize: 24, RenderBold: true, TextColor: #FFFFFF); Text: ""; }
+                Label #InfoId { Anchor: (Height: 16, Top: 2); Style: (FontSize: 12, TextColor: #7E8CA0); Text: ""; }
+            }
+            Group { Anchor: (Width: 150); LayoutMode: Top;
+                Label { Anchor: (Height: 14); Style: (FontSize: 10, TextColor: #6E7C92, LetterSpacing: 1); Text: "MANAGED"; }
+                Label #InfoManaged { Anchor: (Height: 22, Top: 4); Style: (FontSize: 14, TextColor: #C8D4E6); Text: ""; }
+            }
+        }
+    }
+
+    Group {
+        Anchor: (Height: 50);
+        Background: #16212f(0.97);
+        LayoutMode: CenterMiddle;
+
+      Group {
+        Anchor: (Width: 1064, Height: 50);
+        LayoutMode: Left;
+
+        Button #TabComponents {
+            Anchor: (Width: 170);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #121a26), Pressed: (Background: #121a26) );
+            Label #TabComponentsLabel { Anchor: (Full: 0); Style: (FontSize: 15, RenderBold: true, TextColor: #8898B5, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "COMPONENTS"; }
+            Group #TabComponentsUnderline { Anchor: (Height: 3, Bottom: 0, Left: 28, Right: 28); Background: #D4AF37; Visible: false; }
+        }
+        Button #TabInteractions {
+            Anchor: (Width: 170);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #121a26), Pressed: (Background: #121a26) );
+            Label #TabInteractionsLabel { Anchor: (Full: 0); Style: (FontSize: 15, RenderBold: true, TextColor: #8898B5, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "INTERACTIONS"; }
+            Group #TabInteractionsUnderline { Anchor: (Height: 3, Bottom: 0, Left: 28, Right: 28); Background: #D4AF37; Visible: false; }
+        }
+        Button #TabIdentity {
+            Anchor: (Width: 170);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #121a26), Pressed: (Background: #121a26) );
+            Label #TabIdentityLabel { Anchor: (Full: 0); Style: (FontSize: 15, RenderBold: true, TextColor: #8898B5, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "IDENTITY"; }
+            Group #TabIdentityUnderline { Anchor: (Height: 3, Bottom: 0, Left: 28, Right: 28); Background: #D4AF37; Visible: false; }
+        }
+        Button #TabInventory {
+            Anchor: (Width: 170);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #121a26), Pressed: (Background: #121a26) );
+            Label #TabInventoryLabel { Anchor: (Full: 0); Style: (FontSize: 15, RenderBold: true, TextColor: #8898B5, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "INVENTORY"; }
+            Group #TabInventoryCaret { Anchor: (Width: 11, Height: 7, Right: 22, Top: 22); Background: (TexturePath: "../../Common/DropdownCaret.png", Color: #FFFFFF(0.6)); }
+            Group #TabInventoryUnderline { Anchor: (Height: 3, Bottom: 0, Left: 28, Right: 28); Background: #D4AF37; Visible: false; }
+        }
+      }
+    }
+
+    Group #Body {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Padding: (Horizontal: 64, Top: 20, Bottom: 16);
+
+        Group #PaneHub {
+            FlexWeight: 1;
+            LayoutMode: CenterMiddle;
+            Visible: false;
+            Group {
+                Anchor: (Width: 620, Height: 180);
+                Background: (TexturePath: "../../Common/ContainerFullPatch.png", Border: 20);
+                LayoutMode: CenterMiddle;
+                Group {
+                    Anchor: (Width: 560);
+                    LayoutMode: Top;
+                    Label { Anchor: (Height: 24, Bottom: 14); Style: (FontSize: 17, RenderBold: true, TextColor: #AFC2C3, HorizontalAlignment: Center); Text: "INTERACTIVE CHARACTERS"; }
+                    Label #HubText { Anchor: (Height: 84); Style: (FontSize: 13, TextColor: #C8D4E6, HorizontalAlignment: Center); Text: ""; }
+                }
+            }
+        }
+
+        Group #PaneComponents {
+            FlexWeight: 1;
+            Visible: false;
+
+            Group {
+                Anchor: (Left: 0, Width: 300, Top: 0, Bottom: 0);
+                Background: (TexturePath: "../../Common/ContainerFullPatch.png", Border: 20);
+                LayoutMode: Top;
+                Padding: (Full: 16);
+                Label { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "COMPONENTS"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 8); }
+                CompactTextField #CompSearch {
+                    Anchor: (Height: 30, Bottom: 8);
+                    CollapsedWidth: 34;
+                    ExpandedWidth: 248;
+                    PlaceholderText: "Search";
+                    Style: (FontSize: 14, TextColor: #C8D4E6);
+                    PlaceholderStyle: (TextColor: #3D5A85, RenderUppercase: true, FontSize: 13);
+                    Padding: (Horizontal: 12, Left: 34);
+                    Decoration: (
+                        Default: (
+                            Icon: (Texture: "../../Common/SearchIcon.png", Width: 16, Height: 16, Offset: 9),
+                            ClearButtonStyle: (
+                                Texture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.3)),
+                                HoveredTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.5)),
+                                PressedTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.4)),
+                                Width: 16, Height: 16, Side: Right, Offset: 10
+                            )
+                        )
+                    );
+                }
+                Group #CompList { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $Common.@DefaultScrollbarStyle; Padding: (Right: 6); }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Top: 8, Bottom: 8); }
+                $Common.@TextField #AddCompSearch { @Anchor = Anchor(Height: 30, Bottom: 6); PlaceholderText: "Filter component types..."; }
+                DropdownBox #AddCompDropdown { Anchor: (Height: 32, Bottom: 6); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                $Common.@SmallSecondaryTextButton #AddCompBtn { @Text = "Add component"; @Anchor = Anchor(Height: 32); }
+            }
+
+            Group {
+                Anchor: (Right: 0, Width: 440, Top: 0, Bottom: 0);
+                Background: (TexturePath: "../../Common/ContainerFullPatch.png", Border: 20);
+                LayoutMode: Top;
+                Padding: (Full: 16);
+                Label #CompFieldHeading { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: ""; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 8); }
+                Group #CompRaw { FlexWeight: 1; Visible: false; LayoutMode: Top; Background: (Color: #0A0F1A);
+                    CodeEditor #CompRawEditor {
+                        FlexWeight: 1;
+                        Style: (TextColor: #C8D4E6, FontSize: 11);
+                        ContentPadding: 10;
+                        IsReadOnly: false;
+                        ScrollbarStyle: $Common.@DefaultScrollbarStyle;
+                    }
+                }
+                Group { Anchor: (Height: 44, Top: 10); LayoutMode: Left;
+                    $Common.@TextButton #CompSaveBtn { @Text = "Save component"; @Anchor = Anchor(Width: 180, Right: 8); Visible: false; }
+                    $Common.@CancelButton #RemoveCompBtn { @Anchor = Anchor(); Visible: false;
+                        Label { Anchor: (Full: 0); Style: (FontSize: 18, RenderBold: true, TextColor: #FFFFFF, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "X"; }
+                    }
+                }
+            }
+        }
+
+        Group #PaneInteractions {
+            FlexWeight: 1;
+            Visible: false;
+
+            Group #IntHome { Anchor: (Full: 0); LayoutMode: CenterMiddle; Visible: false;
+                Group {
+                    Anchor: (Width: 640, Top: 30, Bottom: 30);
+                    Background: (TexturePath: "../../Common/ContainerFullPatch.png", Border: 20);
+                    LayoutMode: Top; Padding: (Full: 24);
+                    Label { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 16, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "INTERACTIONS"; }
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 8); }
+                    Label { Anchor: (Height: 18, Bottom: 12); Style: (FontSize: 11, TextColor: #6E7C92, HorizontalAlignment: Center); Text: "Add as many triggers as you like. Each has its own node graph + entry rules."; }
+
+                    Group #TriggerList { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $Common.@DefaultScrollbarStyle; Padding: (Right: 6); }
+                    Label #NoTriggers { Anchor: (Height: 18, Bottom: 4); Style: (FontSize: 12, TextColor: #6E7C92, HorizontalAlignment: Center); Text: "No triggers yet - add one below."; Visible: false; }
+
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Top: 6, Bottom: 12); }
+                    Button #OpenTrigAddBtn { Anchor: (Height: 38); Style: ( Default: (Background: #1F3324), Hovered: (Background: #2A4632), Pressed: (Background: #18271C) );
+                        Label { Anchor: (Full: 0); Style: (FontSize: 14, RenderBold: true, TextColor: #8FE0A8, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "+  Add trigger"; } }
+                }
+            }
+
+            Group #IntEditor { Anchor: (Full: 0); LayoutMode: Top; Visible: false;
+                Group { Anchor: (Height: 50, Bottom: 10); LayoutMode: Left;
+                    Group {
+                        Anchor: (Width: 420, Top: 0, Bottom: 0);
+                        Background: (TexturePath: "../../Common/ContainerFullPatch.png", Border: 20);
+                        LayoutMode: Left;
+                        Padding: (Horizontal: 12, Vertical: 9);
+                        $Common.@SmallSecondaryTextButton #IntBackBtn { @Text = "Back"; @Anchor = Anchor(Width: 80, Height: 32); }
+                        $Common.@SmallSecondaryTextButton #IntSettingsBtn { @Text = "Settings"; @Anchor = Anchor(Width: 96, Height: 32, Left: 8); }
+                        Label #IntEditorTitle { Anchor: (Left: 14); FlexWeight: 1; Style: (RenderBold: true, FontSize: 13, TextColor: #AFC2C3, VerticalAlignment: Center); Text: ""; }
+                    }
+                    Group { FlexWeight: 1; }
+                }
+                Group { FlexWeight: 1;
+
+            Group {
+                Anchor: (Left: 0, Width: 300, Top: 0, Bottom: 0);
+                Background: (TexturePath: "../../Common/ContainerFullPatch.png", Border: 20);
+                LayoutMode: Top;
+                Padding: (Full: 16);
+                Label { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "NODES"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 8); }
+                CompactTextField #NodeSearch {
+                    Anchor: (Height: 30, Bottom: 8);
+                    CollapsedWidth: 34;
+                    ExpandedWidth: 248;
+                    PlaceholderText: "Search";
+                    Style: (FontSize: 14, TextColor: #C8D4E6);
+                    PlaceholderStyle: (TextColor: #3D5A85, RenderUppercase: true, FontSize: 13);
+                    Padding: (Horizontal: 12, Left: 34);
+                    Decoration: (
+                        Default: (
+                            Icon: (Texture: "../../Common/SearchIcon.png", Width: 16, Height: 16, Offset: 9),
+                            ClearButtonStyle: (
+                                Texture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.3)),
+                                HoveredTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.5)),
+                                PressedTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.4)),
+                                Width: 16, Height: 16, Side: Right, Offset: 10
+                            )
+                        )
+                    );
+                }
+                Label #NodeEmpty { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 11, TextColor: #6E7C92); Text: "No nodes yet."; Visible: false; }
+                Group #NodeList { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $Common.@DefaultScrollbarStyle; Padding: (Right: 6); }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Top: 8, Bottom: 8); }
+                Button #OpenNodeAddBtn { Anchor: (Height: 34, Bottom: 6); Style: ( Default: (Background: #1F3324), Hovered: (Background: #2A4632), Pressed: (Background: #18271C) );
+                    Label { Anchor: (Full: 0); Style: (FontSize: 13, RenderBold: true, TextColor: #9FD8A8, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "+ New node"; } }
+                Group { Anchor: (Height: 32, Bottom: 12); LayoutMode: Left;
+                    $Common.@TextField #NewGroupField { @Anchor = Anchor(Height: 32, Right: 6); FlexWeight: 1; PlaceholderText: "group name"; }
+                    Button #AddGroupBtn { Anchor: (Width: 110, Height: 32); Style: ( Default: (Background: #2A2540), Hovered: (Background: #382F58), Pressed: (Background: #221E36) );
+                        Label { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, TextColor: #B9A8E0, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "+ Add Group"; } }
+                }
+
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 8); }
+                Group { Anchor: (Height: 32); LayoutMode: Left;
+                    $Common.@SmallSecondaryTextButton #ExportBtn { @Text = "Export"; @Anchor = Anchor(Right: 6); FlexWeight: 1; }
+                    $Common.@SmallSecondaryTextButton #ImportBtn { @Text = "Import"; @Anchor = Anchor(); FlexWeight: 1; }
+                }
+            }
+
+            Group {
+                Anchor: (Right: 0, Width: 440, Top: 0, Bottom: 0);
+                Background: (TexturePath: "../../Common/ContainerFullPatch.png", Border: 20);
+                LayoutMode: Top;
+                Padding: (Full: 18);
+                Label #NodeHeading { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Select a node"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 12); }
+                Label #NodeHint { Anchor: (Height: 16, Bottom: 6); Style: (FontSize: 12, TextColor: #6E7C92); Text: "Pick a node on the left, or add one below the list."; Visible: false; }
+
+                Group #TriggerSettings { FlexWeight: 1; LayoutMode: Top; Padding: (Right: 6); Visible: false;
+                    Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Trigger name"; }
+                    $Common.@TextField #TrigName { @Anchor = Anchor(Height: 32, Bottom: 12); PlaceholderText: "trigger name"; }
+
+                    Group #TrigProxRow { Anchor: (Height: 108); LayoutMode: Top; Visible: false;
+                        Label { Anchor: (Height: 16, Bottom: 6); Style: (FontSize: 12, RenderBold: true, TextColor: #8898B5, LetterSpacing: 1); Text: "PROXIMITY"; }
+                        Group { Anchor: (Height: 32, Bottom: 6); LayoutMode: Left;
+                            Label { Anchor: (Width: 56); Style: (FontSize: 12, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Range"; }
+                            $Common.@TextField #TrigRange { @Anchor = Anchor(Width: 64, Right: 14); PlaceholderText: "5"; }
+                            Label { Anchor: (Width: 92); Style: (FontSize: 12, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Cooldown (s)"; }
+                            $Common.@TextField #TrigCooldown { @Anchor = Anchor(Width: 64); PlaceholderText: "0"; }
+                        }
+                        Label { Anchor: (Height: 15, Bottom: 2); Style: (FontSize: 11, TextColor: #6E7C92); Text: "Fires once when a player enters the radius (per cooldown)."; }
+                        Label { Anchor: (Height: 15, Bottom: 6); Style: (FontSize: 11, TextColor: #6E7C92); Text: "Dialogue is not shown for proximity triggers."; }
+                    }
+
+                    Group #TrigLoopRow { Anchor: (Height: 96); LayoutMode: Top; Visible: false;
+                        Label { Anchor: (Height: 16, Bottom: 6); Style: (FontSize: 12, RenderBold: true, TextColor: #8898B5, LetterSpacing: 1); Text: "LOOP"; }
+                        Group { Anchor: (Height: 32, Bottom: 6); LayoutMode: Left;
+                            Label { Anchor: (Width: 92); Style: (FontSize: 12, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Interval (s)"; }
+                            $Common.@TextField #TrigInterval { @Anchor = Anchor(Width: 64); PlaceholderText: "2"; }
+                        }
+                        Label { Anchor: (Height: 15, Bottom: 2); Style: (FontSize: 11, TextColor: #6E7C92); Text: "Runs every interval while a player is nearby."; }
+                        Label { Anchor: (Height: 15, Bottom: 6); Style: (FontSize: 11, TextColor: #6E7C92); Text: "Add entry rules to decide what it does (chase, etc.)."; }
+                    }
+
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 10); }
+                    Group { Anchor: (Height: 28, Bottom: 6); LayoutMode: Left;
+                        Label { FlexWeight: 1; Style: (FontSize: 13, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Entry rules - ALL must pass"; }
+                        Button #NewRuleBtn { Anchor: (Width: 100, Height: 28); Style: ( Default: (Background: #1F3324), Hovered: (Background: #2A4632), Pressed: (Background: #18271C) );
+                            Label { Anchor: (Full: 0); Padding: (Horizontal: 8); Style: (FontSize: 12, RenderBold: true, TextColor: #9FD8A8, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "+ New rule"; } }
+                    }
+                    Label #RuleEmpty { Anchor: (Height: 15, Bottom: 6); Style: (FontSize: 11, TextColor: #6E7C92); Text: "No rules - this trigger always fires."; Visible: false; }
+                    Group #RuleList { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $Common.@DefaultScrollbarStyle; Padding: (Right: 6); }
+                }
+
+                Group #NodeBody { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $Common.@DefaultScrollbarStyle; Padding: (Right: 6); Visible: false;
+
+                    Group #NodeModuleRow { Anchor: (Height: 400); LayoutMode: Top; Visible: false;
+                        Group #MFldRow0 { Anchor: (Height: 56, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label #MFldLabel0 { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: ""; }
+                            $Common.@TextField #MFldText0 { @Anchor = Anchor(Height: 32); Visible: false; }
+                            DropdownBox #MFldDrop0 { Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; Visible: false; }
+                        }
+                        Group #MFldRow1 { Anchor: (Height: 56, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label #MFldLabel1 { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: ""; }
+                            $Common.@TextField #MFldText1 { @Anchor = Anchor(Height: 32); Visible: false; }
+                            DropdownBox #MFldDrop1 { Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; Visible: false; }
+                        }
+                        Group #MFldRow2 { Anchor: (Height: 56, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label #MFldLabel2 { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: ""; }
+                            $Common.@TextField #MFldText2 { @Anchor = Anchor(Height: 32); Visible: false; }
+                            DropdownBox #MFldDrop2 { Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; Visible: false; }
+                        }
+                        Group #MFldRow3 { Anchor: (Height: 56, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label #MFldLabel3 { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: ""; }
+                            $Common.@TextField #MFldText3 { @Anchor = Anchor(Height: 32); Visible: false; }
+                            DropdownBox #MFldDrop3 { Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; Visible: false; }
+                        }
+                        Group #MFldRow4 { Anchor: (Height: 56, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label #MFldLabel4 { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: ""; }
+                            $Common.@TextField #MFldText4 { @Anchor = Anchor(Height: 32); Visible: false; }
+                            DropdownBox #MFldDrop4 { Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; Visible: false; }
+                        }
+                        Group #MFldRow5 { Anchor: (Height: 56, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label #MFldLabel5 { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: ""; }
+                            $Common.@TextField #MFldText5 { @Anchor = Anchor(Height: 32); Visible: false; }
+                            DropdownBox #MFldDrop5 { Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; Visible: false; }
+                        }
+                        Group #MFldRow6 { Anchor: (Height: 56, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label #MFldLabel6 { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: ""; }
+                            $Common.@TextField #MFldText6 { @Anchor = Anchor(Height: 32); Visible: false; }
+                            DropdownBox #MFldDrop6 { Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; Visible: false; }
+                        }
+                        Group #MFldRow7 { Anchor: (Height: 56, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label #MFldLabel7 { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: ""; }
+                            $Common.@TextField #MFldText7 { @Anchor = Anchor(Height: 32); Visible: false; }
+                            DropdownBox #MFldDrop7 { Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; Visible: false; }
+                        }
+                        Group #MPickBox { Anchor: (Height: 96, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label #MPickLabel { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: ""; }
+                            Group { Anchor: (Height: 30, Bottom: 6); LayoutMode: Left;
+                                DropdownBox #MPickDrop { FlexWeight: 1; Anchor: (Height: 30, Right: 6); Style: $Common.@DefaultDropdownBoxStyle; }
+                                $Common.@TextField #MPickSearch { @Anchor = Anchor(Width: 150, Height: 30); PlaceholderText: "Search"; Visible: false; }
+                            }
+                            $Common.@TextField #MPickCustom { @Anchor = Anchor(Height: 30); PlaceholderText: "Custom id"; Visible: false; }
+                        }
+                        Group #MRowsBox { Anchor: (Height: 188, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label #MRowsLabel { Anchor: (Height: 16, Bottom: 6); Style: (FontSize: 12, RenderBold: true, TextColor: #8898B5, LetterSpacing: 1); Text: ""; }
+                            Group { Anchor: (Height: 32, Bottom: 6); LayoutMode: Left;
+                                $Common.@TextField #MRItem0 { @Anchor = Anchor(Right: 8); FlexWeight: 1; PlaceholderText: "Item id e.g. Iron_Sword"; }
+                                $Common.@TextField #MRCount0 { @Anchor = Anchor(Width: 70); PlaceholderText: "1"; }
+                            }
+                            Group { Anchor: (Height: 32, Bottom: 6); LayoutMode: Left;
+                                $Common.@TextField #MRItem1 { @Anchor = Anchor(Right: 8); FlexWeight: 1; PlaceholderText: "Item id"; }
+                                $Common.@TextField #MRCount1 { @Anchor = Anchor(Width: 70); PlaceholderText: "1"; }
+                            }
+                            Group { Anchor: (Height: 32, Bottom: 6); LayoutMode: Left;
+                                $Common.@TextField #MRItem2 { @Anchor = Anchor(Right: 8); FlexWeight: 1; PlaceholderText: "Item id"; }
+                                $Common.@TextField #MRCount2 { @Anchor = Anchor(Width: 70); PlaceholderText: "1"; }
+                            }
+                            Group { Anchor: (Height: 32, Bottom: 6); LayoutMode: Left;
+                                $Common.@TextField #MRItem3 { @Anchor = Anchor(Right: 8); FlexWeight: 1; PlaceholderText: "Item id"; }
+                                $Common.@TextField #MRCount3 { @Anchor = Anchor(Width: 70); PlaceholderText: "1"; }
+                            }
+                        }
+                        Group #MComboBox { Anchor: (Height: 224, Bottom: 4); LayoutMode: Top; Visible: false;
+                            Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Members (all fire at once)"; }
+                            DropdownBox #MMember0 { Anchor: (Height: 30, Bottom: 4); Style: $Common.@DefaultDropdownBoxStyle; }
+                            DropdownBox #MMember1 { Anchor: (Height: 30, Bottom: 4); Style: $Common.@DefaultDropdownBoxStyle; }
+                            DropdownBox #MMember2 { Anchor: (Height: 30, Bottom: 4); Style: $Common.@DefaultDropdownBoxStyle; }
+                            DropdownBox #MMember3 { Anchor: (Height: 30, Bottom: 4); Style: $Common.@DefaultDropdownBoxStyle; }
+                            DropdownBox #MMember4 { Anchor: (Height: 30, Bottom: 4); Style: $Common.@DefaultDropdownBoxStyle; }
+                            DropdownBox #MMember5 { Anchor: (Height: 30, Bottom: 4); Style: $Common.@DefaultDropdownBoxStyle; }
+                        }
+                    }
+
+                    Group #NodeDlgRow { Anchor: (Height: 410); LayoutMode: Top; Visible: false;
+                        Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Speaker"; }
+                        $Common.@TextField #NodeSpeaker { @Anchor = Anchor(Height: 32, Bottom: 10); PlaceholderText: "e.g. Greeter"; }
+                        Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Text"; }
+                        MultilineTextField #NodeText {
+                            Anchor: (Height: 74, Bottom: 10);
+                            Style: $Common.@DefaultInputFieldStyle;
+                            PlaceholderStyle: $Common.@DefaultInputFieldPlaceholderStyle;
+                            Background: $Common.@InputBoxBackground;
+                            Padding: (Horizontal: 10);
+                            PlaceholderText: "What the NPC says...";
+                        }
+                        Label { Anchor: (Height: 16, Bottom: 6); Style: (FontSize: 12, RenderBold: true, TextColor: #8898B5, LetterSpacing: 1); Text: "CHOICES"; }
+                        Group { Anchor: (Height: 32, Bottom: 6); LayoutMode: Left;
+                            $Common.@TextField #ChoiceLabel0 { @Anchor = Anchor(Right: 8); FlexWeight: 1; PlaceholderText: "Choice text"; }
+                            DropdownBox #ChoiceNext0 { Anchor: (Width: 150, Height: 30); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                        }
+                        Group { Anchor: (Height: 32, Bottom: 6); LayoutMode: Left;
+                            $Common.@TextField #ChoiceLabel1 { @Anchor = Anchor(Right: 8); FlexWeight: 1; PlaceholderText: "Choice text"; }
+                            DropdownBox #ChoiceNext1 { Anchor: (Width: 150, Height: 30); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                        }
+                        Group { Anchor: (Height: 32, Bottom: 6); LayoutMode: Left;
+                            $Common.@TextField #ChoiceLabel2 { @Anchor = Anchor(Right: 8); FlexWeight: 1; PlaceholderText: "Choice text"; }
+                            DropdownBox #ChoiceNext2 { Anchor: (Width: 150, Height: 30); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                        }
+                        Group { Anchor: (Height: 32, Bottom: 6); LayoutMode: Left;
+                            $Common.@TextField #ChoiceLabel3 { @Anchor = Anchor(Right: 8); FlexWeight: 1; PlaceholderText: "Choice text"; }
+                            DropdownBox #ChoiceNext3 { Anchor: (Width: 150, Height: 30); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                        }
+                    }
+
+                    Group #NodeCustomRow { Anchor: (Height: 110); LayoutMode: Top; Visible: false;
+                        Label #CustNote { Anchor: (Height: 40, Bottom: 6); Style: (FontSize: 12, TextColor: #E0726B, Wrap: true); Text: ""; Visible: false; }
+                        Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Then continue to"; }
+                        DropdownBox #CustNext { Anchor: (Height: 30, Bottom: 6); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                    }
+                }
+
+                Group #MBranchBox { Anchor: (Height: 104, Top: 8); LayoutMode: Top; Visible: false;
+                    Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "If true -> continue to"; }
+                    Group { Anchor: (Height: 30, Bottom: 6); LayoutMode: Left;
+                        DropdownBox #MIfTrue { FlexWeight: 1; Anchor: (Height: 30, Right: 6); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                        $Common.@TextField #MIfTrueSearch { @Anchor = Anchor(Width: 130, Height: 30); PlaceholderText: "Search"; }
+                    }
+                    Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "If false -> continue to"; }
+                    Group { Anchor: (Height: 30, Bottom: 6); LayoutMode: Left;
+                        DropdownBox #MIfFalse { FlexWeight: 1; Anchor: (Height: 30, Right: 6); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                        $Common.@TextField #MIfFalseSearch { @Anchor = Anchor(Width: 130, Height: 30); PlaceholderText: "Search"; }
+                    }
+                }
+                Group #MNextBox { Anchor: (Height: 52, Top: 8); LayoutMode: Top; Visible: false;
+                    Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Then continue to"; }
+                    Group { Anchor: (Height: 30, Bottom: 6); LayoutMode: Left;
+                        DropdownBox #MNext { FlexWeight: 1; Anchor: (Height: 30, Right: 6); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                        $Common.@TextField #MNextSearch { @Anchor = Anchor(Width: 150, Height: 30); PlaceholderText: "Search"; }
+                    }
+                }
+
+                Group #NodeActions { Anchor: (Height: 50, Top: 10); LayoutMode: Top; Visible: false;
+                    $Common.@TextButton #SaveNodeBtn { @Text = "Save node"; @Anchor = Anchor(Height: 40); }
+                }
+                Group #TriggerActions { Anchor: (Height: 50, Top: 10); LayoutMode: Top; Visible: false;
+                    $Common.@TextButton #SaveTriggerBtn { @Text = "Save trigger"; @Anchor = Anchor(Height: 40); }
+                }
+            }
+                }
+            }
+        }
+
+        Group #PaneIdentity {
+            FlexWeight: 1;
+            Visible: false;
+
+            Group {
+                Anchor: (Left: 0, Width: 300, Top: 0, Bottom: 0);
+                Background: (TexturePath: "../../Common/ContainerFullPatch.png", Border: 20);
+                LayoutMode: Top;
+                Padding: (Full: 16);
+                Label { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "MODELS"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 8); }
+                CompactTextField #ModelSearch {
+                    Anchor: (Height: 30, Bottom: 8);
+                    CollapsedWidth: 34;
+                    ExpandedWidth: 248;
+                    PlaceholderText: "Search";
+                    Style: (FontSize: 14, TextColor: #C8D4E6);
+                    PlaceholderStyle: (TextColor: #3D5A85, RenderUppercase: true, FontSize: 13);
+                    Padding: (Horizontal: 12, Left: 34);
+                    Decoration: (
+                        Default: (
+                            Icon: (Texture: "../../Common/SearchIcon.png", Width: 16, Height: 16, Offset: 9),
+                            ClearButtonStyle: (
+                                Texture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.3)),
+                                HoveredTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.5)),
+                                PressedTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.4)),
+                                Width: 16, Height: 16, Side: Right, Offset: 10
+                            )
+                        )
+                    );
+                }
+                Group #ModelList { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $Common.@DefaultScrollbarStyle; Padding: (Right: 6); }
+            }
+
+            Group {
+                Anchor: (Right: 0, Width: 440, Top: 0, Bottom: 0);
+                Background: (TexturePath: "../../Common/ContainerFullPatch.png", Border: 20);
+                LayoutMode: Top;
+                Padding: (Full: 18);
+                Label { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "IDENTITY"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 14); }
+
+                Group { Anchor: (Height: 26, Bottom: 10); LayoutMode: Left;
+                    $Common.@CheckBox #NameplateToggle {}
+                    Label { Anchor: (Left: 10, Width: 220); Style: (FontSize: 13, TextColor: #C8D4E6, VerticalAlignment: Center); Text: "Show Nameplate"; }
+                }
+                Group { Anchor: (Height: 26, Bottom: 10); LayoutMode: Left;
+                    $Common.@CheckBox #InteractableToggle {}
+                    Label { Anchor: (Left: 10, Width: 220); Style: (FontSize: 13, TextColor: #C8D4E6, VerticalAlignment: Center); Text: "Interactable"; }
+                }
+                Group { Anchor: (Height: 26, Bottom: 16); LayoutMode: Left;
+                    $Common.@CheckBox #InvulnerableToggle {}
+                    Label { Anchor: (Left: 10, Width: 220); Style: (FontSize: 13, TextColor: #C8D4E6, VerticalAlignment: Center); Text: "Invulnerable"; }
+                }
+
+                Group { Anchor: (Height: 34, Bottom: 10); LayoutMode: Left;
+                    Label { Anchor: (Width: 90); Style: (FontSize: 13, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Nameplate"; }
+                    $Common.@TextField #Nameplate { @Anchor = Anchor(); FlexWeight: 1; PlaceholderText: "Name shown above the NPC"; }
+                }
+
+                Group { Anchor: (Height: 28, Bottom: 10); LayoutMode: Left;
+                    Label { Anchor: (Width: 90); Style: (FontSize: 13, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Model"; }
+                    Label #SelectedModel { FlexWeight: 1; Style: (FontSize: 13, TextColor: #FFFFFF, VerticalAlignment: Center); Text: ""; }
+                }
+
+                Group { Anchor: (Height: 30, Bottom: 10); LayoutMode: Left;
+                    Label { Anchor: (Width: 90); Style: (FontSize: 13, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Scale"; }
+                    FloatSlider #ScaleSlider { Anchor: (Width: 170, Height: 6, Top: 12); Style: $Common.@DefaultSliderStyle; Min: 0.5; Max: 5; Step: 0.1; Value: 1; }
+                    $Common.@TextField #ScaleField { @Anchor = Anchor(Left: 12, Width: 70); PlaceholderText: "1.0"; }
+                }
+
+                Group { Anchor: (Height: 30, Bottom: 6); LayoutMode: Left;
+                    Label { Anchor: (Width: 90); Style: (FontSize: 13, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Default anim"; }
+                    DropdownBox #DefaultAnim { FlexWeight: 1; Anchor: (Height: 30); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                }
+                Label #DefaultAnimEmpty { Anchor: (Height: 14, Bottom: 4); Style: (FontSize: 10, TextColor: #E0726B); Text: "No animations found for this model."; Visible: false; }
+                Label { Anchor: (Height: 28, Bottom: 4); Style: (FontSize: 10, TextColor: #6E7C92); Text: "A looping resting animation the NPC plays whenever it isn't doing something else. (none) = off."; }
+
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 12); }
+                Label { Anchor: (Height: 18, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Movement mode"; }
+                DropdownBox #MoveMode { Anchor: (Height: 30, Bottom: 6); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                Label #MovementStatus { Anchor: (Height: 18, Bottom: 2); Style: (FontSize: 10, TextColor: #6E7C92); Text: ""; }
+                Label { Anchor: (Height: 18, Bottom: 4); Style: (FontSize: 10, TextColor: #6E7C92); Text: "Applies when you press Save identity."; }
+
+                Group { FlexWeight: 1; }
+
+                $Common.@TextButton #SaveIdentityBtn { @Text = "Save identity"; @Anchor = Anchor(Height: 34); }
+            }
+        }
+
+        Group #PaneInventory {
+            FlexWeight: 1;
+            LayoutMode: CenterMiddle;
+            Visible: false;
+
+            Group {
+                Anchor: (Width: 760, Top: 0, Bottom: 0);
+                Background: (TexturePath: "../../Common/ContainerFullPatch.png", Border: 20);
+                LayoutMode: Top;
+                Padding: (Full: 18);
+                Label { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "INVENTORY"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 12); }
+                Label #InvEmpty { Anchor: (Height: 18, Bottom: 4); Style: (FontSize: 12, TextColor: #6E7C92, HorizontalAlignment: Center); Text: "This NPC has no inventory."; Visible: false; }
+
+                Group #HeldRow { Anchor: (Height: 30, Bottom: 12); LayoutMode: Left; Visible: false;
+                    Label { Anchor: (Width: 90); Style: (FontSize: 13, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Held item"; }
+                    DropdownBox #HeldSlot { FlexWeight: 1; Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; }
+                }
+
+                Group #InvScroll {
+                    FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $Common.@DefaultScrollbarStyle; Padding: (Right: 8);
+
+                    Group #SecArmor { Anchor: (Height: 74, Bottom: 14); LayoutMode: Left; Visible: false;
+                        Group { FlexWeight: 1; LayoutMode: Top;
+                            Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 12, RenderBold: true, TextColor: #8898B5, LetterSpacing: 1); Text: "ARMOR"; }
+                            ItemGrid #ArmorGrid { Anchor: (Height: 50); SlotsPerRow: 8; Style: ( SlotSize: 44, SlotIconSize: 40, SlotSpacing: 3, SlotBackground: "../../Common/BlockSelectorSlotBackground.png" ); }
+                        }
+                        $Common.@SmallSecondaryTextButton #EditArmor { @Text = "Edit"; @Anchor = Anchor(Width: 64, Height: 30, Top: 20); }
+                    }
+                    Group #SecHotbar { Anchor: (Height: 74, Bottom: 14); LayoutMode: Left; Visible: false;
+                        Group { FlexWeight: 1; LayoutMode: Top;
+                            Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 12, RenderBold: true, TextColor: #8898B5, LetterSpacing: 1); Text: "HOTBAR"; }
+                            ItemGrid #HotbarGrid { Anchor: (Height: 50); SlotsPerRow: 9; Style: ( SlotSize: 44, SlotIconSize: 40, SlotSpacing: 3, SlotBackground: "../../Common/BlockSelectorSlotBackground.png" ); }
+                        }
+                        $Common.@SmallSecondaryTextButton #EditHotbar { @Text = "Edit"; @Anchor = Anchor(Width: 64, Height: 30, Top: 20); }
+                    }
+                    Group #SecStorage { Anchor: (Height: 264, Bottom: 14); LayoutMode: Left; Visible: false;
+                        Group { FlexWeight: 1; LayoutMode: Top;
+                            Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 12, RenderBold: true, TextColor: #8898B5, LetterSpacing: 1); Text: "STORAGE"; }
+                            ItemGrid #StorageGrid { Anchor: (Height: 240); SlotsPerRow: 9; Style: ( SlotSize: 44, SlotIconSize: 40, SlotSpacing: 3, SlotBackground: "../../Common/BlockSelectorSlotBackground.png" ); }
+                        }
+                        $Common.@SmallSecondaryTextButton #EditStorage { @Text = "Edit"; @Anchor = Anchor(Width: 64, Height: 30, Top: 20); }
+                    }
+                    Group #SecUtility { Anchor: (Height: 74, Bottom: 14); LayoutMode: Left; Visible: false;
+                        Group { FlexWeight: 1; LayoutMode: Top;
+                            Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 12, RenderBold: true, TextColor: #8898B5, LetterSpacing: 1); Text: "UTILITY"; }
+                            ItemGrid #UtilityGrid { Anchor: (Height: 50); SlotsPerRow: 8; Style: ( SlotSize: 44, SlotIconSize: 40, SlotSpacing: 3, SlotBackground: "../../Common/BlockSelectorSlotBackground.png" ); }
+                        }
+                        $Common.@SmallSecondaryTextButton #EditUtility { @Text = "Edit"; @Anchor = Anchor(Width: 64, Height: 30, Top: 20); }
+                    }
+                    Group #SecTools { Anchor: (Height: 74, Bottom: 14); LayoutMode: Left; Visible: false;
+                        Group { FlexWeight: 1; LayoutMode: Top;
+                            Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 12, RenderBold: true, TextColor: #8898B5, LetterSpacing: 1); Text: "TOOLS"; }
+                            ItemGrid #ToolsGrid { Anchor: (Height: 50); SlotsPerRow: 8; Style: ( SlotSize: 44, SlotIconSize: 40, SlotSpacing: 3, SlotBackground: "../../Common/BlockSelectorSlotBackground.png" ); }
+                        }
+                        $Common.@SmallSecondaryTextButton #EditTools { @Text = "Edit"; @Anchor = Anchor(Width: 64, Height: 30, Top: 20); }
+                    }
+                    Group #SecBackpack { Anchor: (Height: 174, Bottom: 14); LayoutMode: Left; Visible: false;
+                        Group { FlexWeight: 1; LayoutMode: Top;
+                            Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 12, RenderBold: true, TextColor: #8898B5, LetterSpacing: 1); Text: "BACKPACK"; }
+                            ItemGrid #BackpackGrid { Anchor: (Height: 150); SlotsPerRow: 9; Style: ( SlotSize: 44, SlotIconSize: 40, SlotSpacing: 3, SlotBackground: "../../Common/BlockSelectorSlotBackground.png" ); }
+                        }
+                        $Common.@SmallSecondaryTextButton #EditBackpack { @Text = "Edit"; @Anchor = Anchor(Width: 64, Height: 30, Top: 20); }
+                    }
+                }
+            }
+        }
+        }
+    }
+
+Group #InvFlyout {
+    Anchor: (Full: 0);
+    Visible: false;
+    LayoutMode: Top;
+    Group { Anchor: (Height: 124); }
+    Group { Anchor: (Height: 230); LayoutMode: CenterMiddle;
+        Group { Anchor: (Width: 1064, Height: 230); LayoutMode: Left;
+            Group { Anchor: (Width: 510); }
+            Group #InvFlyoutSlot { Anchor: (Width: 210, Height: 230); LayoutMode: Top; }
+        }
+    }
+    Group { FlexWeight: 1; }
+}
+
+Group #ExportModal {
+    Anchor: (Full: 0);
+    Visible: false;
+    Button #ExportBackdrop {
+        Anchor: (Full: 0);
+        Style: ( Default: (Background: #000000(0.55)), Hovered: (Background: #000000(0.55)), Pressed: (Background: #000000(0.55)) );
+    }
+    Group { Anchor: (Full: 0); LayoutMode: CenterMiddle;
+        Button #ExportPanel {
+            Anchor: (Width: 440, Height: 250);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #00000000), Pressed: (Background: #00000000) );
+            Group {
+                Anchor: (Full: 0);
+                Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                LayoutMode: Top; Padding: (Full: 24);
+                Label { Anchor: (Height: 24, Bottom: 6); Style: (RenderBold: true, FontSize: 16, TextColor: #D4AF37); Text: "Export template"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 14); }
+                Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Template name"; }
+                $Common.@TextField #ExportName { @Anchor = Anchor(Height: 32, Bottom: 6); PlaceholderText: "model id"; }
+                Label { Anchor: (Height: 34, Bottom: 4); Style: (FontSize: 11, TextColor: #6E7C92); Text: "Saved as a reusable template under this name. Defaults to this NPC's model id; re-exporting the same name overwrites it."; }
+                Group { FlexWeight: 1; }
+                Group { Anchor: (Height: 44); LayoutMode: Left;
+                    $Common.@SecondaryTextButton #ExportCancel { @Text = "Cancel"; @Anchor = Anchor(Right: 8); FlexWeight: 1; }
+                    $Common.@TextButton #ExportConfirm { @Text = "Export"; @Anchor = Anchor(); FlexWeight: 1; }
+                }
+            }
+        }
+    }
+}
+
+Group #ImportModal {
+    Anchor: (Full: 0);
+    Visible: false;
+    Button #ImportBackdrop {
+        Anchor: (Full: 0);
+        Style: ( Default: (Background: #000000(0.55)), Hovered: (Background: #000000(0.55)), Pressed: (Background: #000000(0.55)) );
+    }
+    Group { Anchor: (Full: 0); LayoutMode: CenterMiddle;
+        Button #ImportPanel {
+            Anchor: (Width: 440, Height: 282);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #00000000), Pressed: (Background: #00000000) );
+            Group {
+                Anchor: (Full: 0);
+                Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                LayoutMode: Top; Padding: (Full: 24);
+                Label { Anchor: (Height: 24, Bottom: 6); Style: (RenderBold: true, FontSize: 16, TextColor: #D4AF37); Text: "Import template"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 14); }
+                Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Template"; }
+                DropdownBox #ImportModalPick { Anchor: (Height: 32, Bottom: 8); Style: $Common.@DefaultDropdownBoxStyle; }
+                Label #ImportModalEmpty { Anchor: (Height: 16, Bottom: 8); Style: (FontSize: 11, TextColor: #6E7C92); Text: "No templates exported yet."; Visible: false; }
+                Group { Anchor: (Height: 26, Bottom: 6); LayoutMode: Left;
+                    $Common.@CheckBox #MergeToggle {}
+                    Label { Anchor: (Left: 10, Width: 330); Style: (FontSize: 12, TextColor: #C8D4E6, VerticalAlignment: Center); Text: "Merge into existing (off = replace all)"; }
+                }
+                Group { FlexWeight: 1; }
+                Group { Anchor: (Height: 44); LayoutMode: Left;
+                    $Common.@SecondaryTextButton #ImportCancel { @Text = "Cancel"; @Anchor = Anchor(Right: 8); FlexWeight: 1; }
+                    $Common.@TextButton #ImportConfirm { @Text = "Import"; @Anchor = Anchor(); FlexWeight: 1; }
+                }
+            }
+        }
+    }
+}
+
+Group #QuickstartModal {
+    Anchor: (Full: 0);
+    Visible: false;
+    Button #QsBackdrop {
+        Anchor: (Full: 0);
+        Style: ( Default: (Background: #000000(0.55)), Hovered: (Background: #000000(0.55)), Pressed: (Background: #000000(0.55)) );
+    }
+    Group { Anchor: (Full: 0); LayoutMode: CenterMiddle;
+        Button #QsPanel {
+            Anchor: (Width: 480, Height: 500);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #00000000), Pressed: (Background: #00000000) );
+            Group {
+                Anchor: (Full: 0);
+                Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                LayoutMode: Top; Padding: (Full: 24);
+                Label { Anchor: (Height: 24, Bottom: 2); Style: (RenderBold: true, FontSize: 16, TextColor: #D4AF37); Text: "Quick Start"; }
+                Label { Anchor: (Height: 16, Bottom: 8); Style: (FontSize: 12, TextColor: #7E8CA0); Text: "Set this NPC up in one step. You can change everything later in the tabs."; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 14); }
+
+                Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Import interactions (optional)"; }
+                DropdownBox #QsImportPick { Anchor: (Height: 32, Bottom: 4); Style: $Common.@DefaultDropdownBoxStyle; }
+                Label #QsImportEmpty { Anchor: (Height: 14, Bottom: 8); Style: (FontSize: 11, TextColor: #6E7C92); Text: "No templates exported yet - skip this."; Visible: false; }
+
+                Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Nameplate"; }
+                $Common.@TextField #QsNameplate { @Anchor = Anchor(Height: 32, Bottom: 10); PlaceholderText: "Name shown above the NPC"; }
+
+                Group { Anchor: (Height: 26, Bottom: 6); LayoutMode: Left;
+                    $Common.@CheckBox #QsInteractable {}
+                    Label { Anchor: (Left: 10, Width: 360); Style: (FontSize: 12, TextColor: #C8D4E6, VerticalAlignment: Center); Text: "Interactable (can be used / talked to)"; }
+                }
+                Group { Anchor: (Height: 26, Bottom: 10); LayoutMode: Left;
+                    $Common.@CheckBox #QsInvulnerable {}
+                    Label { Anchor: (Left: 10, Width: 360); Style: (FontSize: 12, TextColor: #C8D4E6, VerticalAlignment: Center); Text: "Invulnerable (can't be damaged)"; }
+                }
+
+                Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Movement / role"; }
+                DropdownBox #QsMoveMode { Anchor: (Height: 32, Bottom: 6); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+
+                Group { FlexWeight: 1; }
+                Group { Anchor: (Height: 44); LayoutMode: Left;
+                    $Common.@SecondaryTextButton #QsSkip { @Text = "Skip"; @Anchor = Anchor(Right: 8); FlexWeight: 1; }
+                    $Common.@TextButton #QsSave { @Text = "Save"; @Anchor = Anchor(); FlexWeight: 1; }
+                }
+            }
+        }
+    }
+}
+
+Group #WelcomeModal {
+    Anchor: (Full: 0);
+    Visible: false;
+    Button #WelcomeBackdrop {
+        Anchor: (Full: 0);
+        Style: ( Default: (Background: #000000(0.55)), Hovered: (Background: #000000(0.55)), Pressed: (Background: #000000(0.55)) );
+    }
+    Group { Anchor: (Full: 0); LayoutMode: CenterMiddle;
+        Button #WelcomePanel {
+            Anchor: (Width: 560, Height: 540);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #00000000), Pressed: (Background: #00000000) );
+            Group {
+                Anchor: (Full: 0);
+                Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                LayoutMode: Top; Padding: (Full: 24);
+                Label #WelcomeTitle { Anchor: (Height: 28, Bottom: 12); Style: (RenderBold: true, FontSize: 18, TextColor: #D4AF37); Text: "Welcome"; }
+                Label #WelcomeBody { FlexWeight: 1; Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: ""; }
+                $Common.@TextButton #WelcomeClose { @Text = "Let's go"; @Anchor = Anchor(Height: 42, Top: 12); }
+            }
+        }
+    }
+}
+
+Group #RuleModal {
+    Anchor: (Full: 0);
+    Visible: false;
+    Button #RuleBackdrop {
+        Anchor: (Full: 0);
+        Style: ( Default: (Background: #000000(0.55)), Hovered: (Background: #000000(0.55)), Pressed: (Background: #000000(0.55)) );
+    }
+    Group { Anchor: (Full: 0); LayoutMode: CenterMiddle;
+        Button #RulePanel {
+            Anchor: (Width: 480, Height: 432);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #00000000), Pressed: (Background: #00000000) );
+            Group {
+                Anchor: (Full: 0);
+                Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                LayoutMode: Top; Padding: (Full: 22);
+                Label #RuleModalTitle { Anchor: (Height: 24, Bottom: 6); Style: (RenderBold: true, FontSize: 16, TextColor: #D4AF37); Text: "New entry rule"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 12); }
+
+                Label { Anchor: (Height: 15, Bottom: 6); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Condition type"; }
+                Group { Anchor: (Height: 32, Bottom: 14); LayoutMode: Left;
+                    Button #RuleCatVar { FlexWeight: 1; Anchor: (Right: 6); Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
+                        Label #RuleCatVarLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Variable"; } }
+                    Button #RuleCatItem { FlexWeight: 1; Anchor: (Right: 6); Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
+                        Label #RuleCatItemLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Item"; } }
+                    Button #RuleCatPerm { FlexWeight: 1; Anchor: (Right: 6); Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
+                        Label #RuleCatPermLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Permission"; } }
+                    Button #RuleCatChance { FlexWeight: 1; Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
+                        Label #RuleCatChanceLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Chance"; } }
+                }
+
+                Group #RuleFormVar { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
+                    Group { Anchor: (Height: 30, Bottom: 8); LayoutMode: Left;
+                        Label { Anchor: (Width: 70); Style: (FontSize: 12, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Scope"; }
+                        DropdownBox #RuleScope { FlexWeight: 1; Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; }
+                    }
+                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Variable name"; }
+                    $Common.@TextField #RuleName { @Anchor = Anchor(Height: 30, Bottom: 10); PlaceholderText: "e.g. gold  |  quest_stage"; }
+                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Condition"; }
+                    DropdownBox #RuleOp { Anchor: (Height: 30, Bottom: 10); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Compare value  (for ==, >, <, …)"; }
+                    $Common.@TextField #RuleCompare { @Anchor = Anchor(Height: 30); PlaceholderText: "e.g. 50  |  intro"; }
+                }
+                Group #RuleFormItem { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
+                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Item id"; }
+                    $Common.@TextField #RuleItemId { @Anchor = Anchor(Height: 30, Bottom: 10); PlaceholderText: "e.g. Iron_Sword"; }
+                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Minimum count"; }
+                    $Common.@TextField #RuleItemCount { @Anchor = Anchor(Width: 100, Height: 30); PlaceholderText: "1"; }
+                }
+                Group #RuleFormPerm { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
+                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Permission node"; }
+                    $Common.@TextField #RulePerm { @Anchor = Anchor(Height: 30); PlaceholderText: "e.g. my.perm.node"; }
+                }
+                Group #RuleFormChance { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
+                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Chance to pass (%)"; }
+                    $Common.@TextField #RuleChance { @Anchor = Anchor(Width: 100, Height: 30); PlaceholderText: "25"; }
+                }
+
+                Group { FlexWeight: 1; }
+                Group { Anchor: (Height: 44); LayoutMode: Left;
+                    $Common.@SecondaryTextButton #RuleCancel { @Text = "Cancel"; @Anchor = Anchor(Right: 8); FlexWeight: 1; }
+                    $Common.@TextButton #RuleCommit { @Text = "Save rule"; @Anchor = Anchor(); FlexWeight: 1; }
+                }
+            }
+        }
+    }
+}
+
+Group #NodeAddModal {
+    Anchor: (Full: 0);
+    Visible: false;
+    Button #NodeAddBackdrop {
+        Anchor: (Full: 0);
+        Style: ( Default: (Background: #000000(0.55)), Hovered: (Background: #000000(0.55)), Pressed: (Background: #000000(0.55)) );
+    }
+    Group { Anchor: (Full: 0); LayoutMode: CenterMiddle;
+        Button #NodeAddPanel {
+            Anchor: (Width: 860, Height: 560);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #00000000), Pressed: (Background: #00000000) );
+            Group { Anchor: (Full: 0); LayoutMode: Left;
+
+                Group {
+                    Anchor: (Width: 500, Right: 14, Top: 0, Bottom: 0);
+                    Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                    LayoutMode: Top; Padding: (Full: 18);
+                    Label { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "ADD NODE"; }
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 8); }
+                    CompactTextField #NodeAddSearch {
+                        Anchor: (Height: 30, Bottom: 8);
+                        CollapsedWidth: 34;
+                        ExpandedWidth: 320;
+                        PlaceholderText: "Search";
+                        Style: (FontSize: 14, TextColor: #C8D4E6);
+                        PlaceholderStyle: (TextColor: #3D5A85, RenderUppercase: true, FontSize: 13);
+                        Padding: (Horizontal: 12, Left: 34);
+                        Decoration: (
+                            Default: (
+                                Icon: (Texture: "../../Common/SearchIcon.png", Width: 16, Height: 16, Offset: 9),
+                                ClearButtonStyle: (
+                                    Texture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.3)),
+                                    HoveredTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.5)),
+                                    PressedTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.4)),
+                                    Width: 16, Height: 16, Side: Right, Offset: 10
+                                )
+                            )
+                        );
+                    }
+                    Group { Anchor: (Height: 30, Bottom: 10); LayoutMode: Left;
+                        Button #NodeTabBuiltin { FlexWeight: 1; Anchor: (Right: 6); Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
+                            Label #NodeTabBuiltinLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Built-in"; } }
+                        Button #NodeTabPlugin { FlexWeight: 1; Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
+                            Label #NodeTabPluginLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Plugins"; } }
+                    }
+                    Group #NodeAddGrid { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $Common.@DefaultScrollbarStyle; Padding: (Right: 6); }
+                    Label #NodeAddEmpty { Anchor: (Height: 16, Top: 4); Style: (FontSize: 11, TextColor: #6E7C92); Text: "No matching node types."; Visible: false; }
+                }
+
+                Group {
+                    FlexWeight: 1; Anchor: (Top: 0, Bottom: 0);
+                    Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                    LayoutMode: Top; Padding: (Full: 18);
+                    Label #NodeDetailTitle { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #D4AF37, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Dialogue"; }
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 12); }
+                    Group { Anchor: (Height: 72, Bottom: 12); LayoutMode: CenterMiddle;
+                        ItemGrid #NodeDetailIcon { Anchor: (Width: 64, Height: 64); SlotsPerRow: 1; Style: ( SlotSize: 64, SlotIconSize: 56, SlotSpacing: 0 ); }
+                    }
+                    Group #NodeDetailDesc { FlexWeight: 1; LayoutMode: Top; }
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 10); }
+                    Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Node name"; }
+                    $Common.@TextField #NodeAddName { @Anchor = Anchor(Height: 34, Bottom: 10); PlaceholderText: "node name"; }
+                    Button #NodeAddBtn { Anchor: (Height: 40); Style: ( Default: (Background: #2E7D46), Hovered: (Background: #3A9657), Pressed: (Background: #246138) );
+                        Label { Anchor: (Full: 0); Style: (FontSize: 14, RenderBold: true, TextColor: #FFFFFF, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "+  Add node"; } }
+                }
+            }
+        }
+    }
+}
+
+Group #TrigAddModal {
+    Anchor: (Full: 0);
+    Visible: false;
+    Button #TrigAddBackdrop {
+        Anchor: (Full: 0);
+        Style: ( Default: (Background: #000000(0.55)), Hovered: (Background: #000000(0.55)), Pressed: (Background: #000000(0.55)) );
+    }
+    Group { Anchor: (Full: 0); LayoutMode: CenterMiddle;
+        Button #TrigAddPanel {
+            Anchor: (Width: 860, Height: 560);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #00000000), Pressed: (Background: #00000000) );
+            Group { Anchor: (Full: 0); LayoutMode: Left;
+
+                Group {
+                    Anchor: (Width: 500, Right: 14, Top: 0, Bottom: 0);
+                    Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                    LayoutMode: Top; Padding: (Full: 18);
+                    Label { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "ADD TRIGGER"; }
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 8); }
+                    CompactTextField #TrigAddSearch {
+                        Anchor: (Height: 30, Bottom: 8);
+                        CollapsedWidth: 34;
+                        ExpandedWidth: 320;
+                        PlaceholderText: "Search";
+                        Style: (FontSize: 14, TextColor: #C8D4E6);
+                        PlaceholderStyle: (TextColor: #3D5A85, RenderUppercase: true, FontSize: 13);
+                        Padding: (Horizontal: 12, Left: 34);
+                        Decoration: (
+                            Default: (
+                                Icon: (Texture: "../../Common/SearchIcon.png", Width: 16, Height: 16, Offset: 9),
+                                ClearButtonStyle: (
+                                    Texture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.3)),
+                                    HoveredTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.5)),
+                                    PressedTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.4)),
+                                    Width: 16, Height: 16, Side: Right, Offset: 10
+                                )
+                            )
+                        );
+                    }
+                    Group { Anchor: (Height: 30, Bottom: 10); LayoutMode: Left;
+                        Button #TrigTabBuiltin { FlexWeight: 1; Anchor: (Right: 6); Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
+                            Label #TrigTabBuiltinLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Built-in"; } }
+                        Button #TrigTabPlugin { FlexWeight: 1; Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
+                            Label #TrigTabPluginLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Plugins"; } }
+                    }
+                    Group #TrigAddGrid { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $Common.@DefaultScrollbarStyle; Padding: (Right: 6); }
+                    Label #TrigAddEmpty { Anchor: (Height: 16, Top: 4); Style: (FontSize: 11, TextColor: #6E7C92); Text: "No matching trigger types."; Visible: false; }
+                }
+
+                Group {
+                    FlexWeight: 1; Anchor: (Top: 0, Bottom: 0);
+                    Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                    LayoutMode: Top; Padding: (Full: 18);
+                    Label #TrigDetailTitle { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #D4AF37, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "On Use (F)"; }
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 12); }
+                    Group { Anchor: (Height: 72, Bottom: 12); LayoutMode: CenterMiddle;
+                        ItemGrid #TrigDetailIcon { Anchor: (Width: 64, Height: 64); SlotsPerRow: 1; Style: ( SlotSize: 64, SlotIconSize: 56, SlotSpacing: 0 ); }
+                    }
+                    Group #TrigDetailDesc { FlexWeight: 1; LayoutMode: Top; }
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 10); }
+                    Label { Anchor: (Height: 16, Bottom: 4); Style: (FontSize: 13, TextColor: #96A9BE); Text: "Trigger name"; }
+                    $Common.@TextField #TrigAddName { @Anchor = Anchor(Height: 34, Bottom: 10); PlaceholderText: "trigger name"; }
+                    Button #TrigAddBtn { Anchor: (Height: 40); Style: ( Default: (Background: #2E7D46), Hovered: (Background: #3A9657), Pressed: (Background: #246138) );
+                        Label { Anchor: (Full: 0); Style: (FontSize: 14, RenderBold: true, TextColor: #FFFFFF, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "+  Add trigger"; } }
+                }
+            }
+        }
+    }
+}
+
+Group #NodeMenu {
+    Anchor: (Full: 0);
+    Visible: false;
+    Button #NodeMenuBackdrop {
+        Anchor: (Full: 0);
+        Style: ( Default: (Background: #000000(0.55)), Hovered: (Background: #000000(0.55)), Pressed: (Background: #000000(0.55)) );
+    }
+    Group { Anchor: (Full: 0); LayoutMode: CenterMiddle;
+        Button #NodeMenuPanel {
+            Anchor: (Width: 380, Height: 372);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #00000000), Pressed: (Background: #00000000) );
+            Group {
+                Anchor: (Full: 0);
+                Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                LayoutMode: Top; Padding: (Full: 22);
+                Label #NodeMenuTitle { Anchor: (Height: 22, Bottom: 6); Style: (RenderBold: true, FontSize: 15, TextColor: #D4AF37); Text: "Node"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 12); }
+                Group { Anchor: (Height: 32, Bottom: 8); LayoutMode: Left;
+                    $Common.@TextField #MenuRename { @Anchor = Anchor(Right: 8); FlexWeight: 1; PlaceholderText: "new id"; }
+                    $Common.@SmallSecondaryTextButton #MenuRenameBtn { @Text = "Rename"; @Anchor = Anchor(Width: 96, Height: 32); }
+                }
+                Group { Anchor: (Height: 30, Bottom: 12); LayoutMode: Left;
+                    Label { Anchor: (Width: 54); Style: (FontSize: 12, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Group"; }
+                    DropdownBox #MenuFolder { FlexWeight: 1; Anchor: (Height: 30); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                }
+                $Common.@SmallSecondaryTextButton #MenuDupBtn { @Text = "Duplicate"; @Anchor = Anchor(Height: 34, Bottom: 8); }
+                $Common.@SmallSecondaryTextButton #MenuStartBtn { @Text = "Set as start"; @Anchor = Anchor(Height: 34, Bottom: 8); }
+                $Common.@SmallSecondaryTextButton #MenuRemoveBtn { @Text = "Remove"; @Anchor = Anchor(Height: 34, Bottom: 8); }
+                Group { FlexWeight: 1; }
+                $Common.@SecondaryTextButton #MenuCancelBtn { @Text = "Cancel"; @Anchor = Anchor(Height: 36); }
+            }
+        }
+    }
+}
+
+Group #GroupMenu {
+    Anchor: (Full: 0);
+    Visible: false;
+    Button #GroupMenuBackdrop {
+        Anchor: (Full: 0);
+        Style: ( Default: (Background: #000000(0.55)), Hovered: (Background: #000000(0.55)), Pressed: (Background: #000000(0.55)) );
+    }
+    Group { Anchor: (Full: 0); LayoutMode: CenterMiddle;
+        Button #GroupMenuPanel {
+            Anchor: (Width: 380, Height: 232);
+            Style: ( Default: (Background: #00000000), Hovered: (Background: #00000000), Pressed: (Background: #00000000) );
+            Group {
+                Anchor: (Full: 0);
+                Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                LayoutMode: Top; Padding: (Full: 22);
+                Label #GroupMenuTitle { Anchor: (Height: 22, Bottom: 6); Style: (RenderBold: true, FontSize: 15, TextColor: #D4AF37); Text: "Group"; }
+                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 12); }
+                Group { Anchor: (Height: 32, Bottom: 10); LayoutMode: Left;
+                    $Common.@TextField #GroupRename { @Anchor = Anchor(Right: 8); FlexWeight: 1; PlaceholderText: "new group name"; }
+                    $Common.@SmallSecondaryTextButton #GroupRenameBtn { @Text = "Rename"; @Anchor = Anchor(Width: 96, Height: 32); }
+                }
+                $Common.@SmallSecondaryTextButton #GroupDeleteBtn { @Text = "Delete group"; @Anchor = Anchor(Height: 34, Bottom: 4); }
+                Label { Anchor: (Height: 15, Top: 2); Style: (FontSize: 11, TextColor: #6E7C92); Text: "Deleting keeps the nodes (just ungroups them)."; }
+                Group { FlexWeight: 1; }
+                $Common.@SecondaryTextButton #GroupCancelBtn { @Text = "Cancel"; @Anchor = Anchor(Height: 36); }
+            }
+        }
+    }
+}
+
+Group #ToastLayer {
+    Anchor: (Full: 0);
+    Visible: false;
+    Group { Anchor: (Height: 46, Bottom: 24, Left: 0, Right: 0); LayoutMode: CenterMiddle;
+        Group #Toast0 { Anchor: (Width: 480, Height: 46); Visible: false; Background: #16212F(0.98); OutlineColor: #2E3F5C; OutlineSize: 1; LayoutMode: CenterMiddle; Padding: (Left: 20, Right: 20);
+            Label #Toast0Text { Anchor: (Full: 0); Style: (FontSize: 14, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true); Text: ""; } } }
+    Group { Anchor: (Height: 46, Bottom: 78, Left: 0, Right: 0); LayoutMode: CenterMiddle;
+        Group #Toast1 { Anchor: (Width: 480, Height: 46); Visible: false; Background: #16212F(0.98); OutlineColor: #2E3F5C; OutlineSize: 1; LayoutMode: CenterMiddle; Padding: (Left: 20, Right: 20);
+            Label #Toast1Text { Anchor: (Full: 0); Style: (FontSize: 14, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true); Text: ""; } } }
+    Group { Anchor: (Height: 46, Bottom: 132, Left: 0, Right: 0); LayoutMode: CenterMiddle;
+        Group #Toast2 { Anchor: (Width: 480, Height: 46); Visible: false; Background: #16212F(0.98); OutlineColor: #2E3F5C; OutlineSize: 1; LayoutMode: CenterMiddle; Padding: (Left: 20, Right: 20);
+            Label #Toast2Text { Anchor: (Full: 0); Style: (FontSize: 14, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true); Text: ""; } } }
+    Group { Anchor: (Height: 46, Bottom: 186, Left: 0, Right: 0); LayoutMode: CenterMiddle;
+        Group #Toast3 { Anchor: (Width: 480, Height: 46); Visible: false; Background: #16212F(0.98); OutlineColor: #2E3F5C; OutlineSize: 1; LayoutMode: CenterMiddle; Padding: (Left: 20, Right: 20);
+            Label #Toast3Text { Anchor: (Full: 0); Style: (FontSize: 14, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true); Text: ""; } } }
+}

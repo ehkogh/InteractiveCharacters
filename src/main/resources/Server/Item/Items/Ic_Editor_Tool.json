@@ -1,0 +1,27 @@
+{
+  "TranslationProperties": {
+    "Name": "interactivecharacters_items.editor_tool.name",
+    "Description": "interactivecharacters_items.editor_tool.desc"
+  },
+  "Icon": "Icons/Items/InteractiveCharacters/IcEditorIcon.png",
+  "Model": "Items/Tools/Brush/Brush.blockymodel",
+  "Texture": "Items/Tools/Brush/Brush_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "Categories": [
+    "Tool.BuilderTool"
+  ],
+  "SubCategory": "BasicTools",
+  "MaxStack": 1,
+  "Quality": "Tool",
+  "Interactions": {
+    "Secondary": "Ic_Editor_Tool"
+  },
+  "InteractionConfig": {
+    "DebugOutlines": true,
+    "UseDistance": {
+      "Adventure": 128,
+      "Creative": 128
+    },
+    "AllEntities": true
+  }
+}

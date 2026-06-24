@@ -1,0 +1,46 @@
+$Common = "../../Common.ui";
+
+Group {
+    Anchor: (Full: 0);
+
+    Button #Overlay {
+        Anchor: (Full: 0);
+        Style: (
+            Default: (Background: #00000000),
+            Hovered: (Background: #00000000),
+            Pressed: (Background: #00000000)
+        );
+    }
+
+    Group #Box {
+        Anchor: (Left: 90, Right: 90, Bottom: 44, Height: 340);
+        Background: #0A0F1A(0.92);
+        OutlineColor: #2A3A55;
+        OutlineSize: 2;
+        LayoutMode: Top;
+        Padding: (Full: 22);
+
+        Label #Speaker {
+            Anchor: (Height: 26, Bottom: 8);
+            Style: (FontSize: 18, RenderBold: true, TextColor: #D4AF37);
+            Text: "";
+        }
+        Label #Body {
+            FlexWeight: 1;
+            Style: (FontSize: 16, TextColor: #E6ECF5);
+            Text: "";
+        }
+        Label #Hint {
+            Anchor: (Height: 16, Bottom: 6);
+            Style: (FontSize: 11, TextColor: #6E7C92, Alignment: End);
+            Text: "Click to skip";
+        }
+
+        $Common.@TextButton #Choice0 { @Text = ""; @Anchor = Anchor(Bottom: 6); Visible: false; }
+        $Common.@TextButton #Choice1 { @Text = ""; @Anchor = Anchor(Bottom: 6); Visible: false; }
+        $Common.@TextButton #Choice2 { @Text = ""; @Anchor = Anchor(Bottom: 6); Visible: false; }
+        $Common.@TextButton #Choice3 { @Text = ""; @Anchor = Anchor(Bottom: 6); Visible: false; }
+        $Common.@TextButton #Choice4 { @Text = ""; @Anchor = Anchor(Bottom: 6); Visible: false; }
+        $Common.@TextButton #Choice5 { @Text = ""; @Anchor = Anchor(Bottom: 6); Visible: false; }
+    }
+}

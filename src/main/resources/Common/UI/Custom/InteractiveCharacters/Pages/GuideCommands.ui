@@ -1,0 +1,16 @@
+$Common = "../../Common.ui";
+
+Group { LayoutMode: Top;
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Every command lives under /ic and is gated by a permission node. Grant interactivecharacters.* to staff for all of them, or grant the nodes below individually."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Commands"; }
+    Label { Anchor: (Bottom: 6); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• /ic tool  (interactivecharacters.tool) - get the editor tool; right-click an NPC to edit it."; }
+    Label { Anchor: (Bottom: 6); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• /ic debugtool  (interactivecharacters.debug) - get the debug tool; right-click an NPC to toggle interaction-radius overlays."; }
+    Label { Anchor: (Bottom: 6); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• /ic guide  (interactivecharacters.guide) - open this guide."; }
+    Label { Anchor: (Bottom: 6); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• /ic flag global | player | character  (interactivecharacters.flag) - set or clear a variable on a scope."; }
+    Label { Anchor: (Bottom: 6); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• /ic reload  (interactivecharacters.reload) - reload interaction profiles and dialogue trees from disk."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• /ic uireload  (interactivecharacters.reload) - reload the editable dialogue UI and push it live."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "First-use welcome"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "The first time anyone opens the editor on the server, a one-time welcome message shows. Its text is welcome.txt, shipped with the plugin."; }
+}

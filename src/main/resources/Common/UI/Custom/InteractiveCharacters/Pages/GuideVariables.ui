@@ -1,0 +1,25 @@
+$Common = "../../Common.ui";
+
+Group { LayoutMode: Top;
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Variables let characters remember and compute things - per-player progress, per-NPC state, server-wide flags, or throwaway scratch values."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Scopes"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• player - per interacting player (e.g. quest progress)."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• character - per this NPC (shared by everyone)."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• global - server-wide."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• temp - scratch space for ONE trigger run; never saved. It survives a Wait, but a dialogue choice starts a fresh run - use player / character to keep a value across a conversation."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Set + read"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Set with the Variable node: pick a scope + name, then set / add / subtract / clear. A blank set makes a true/false flag."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Read in any text field as %scope:name%, e.g. \"You have %player:gold% gold.\" or %temp:roll%."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Gate on them with a Branch node or a trigger entry rule - is set / unset, equals, not-equals, or a numeric comparison (greater-than, less-than, and so on)."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Math node"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Take two values A and B, apply an operation, and store the result in a variable. A and B can be numbers or refs like %temp:score% or %player:gold%."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "Operations: add, subtract, multiply, divide, modulo (remainder), min, max, power, random (between A and B), and random whole number."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "The result goes to any scope (default temp). Chain math nodes - feed one node's temp result into the next - to build bigger formulas."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "Example: Math roll = random whole number 1 to 100 (temp), then a Branch where %temp:roll% is 10 or less gives a 10% rare drop."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Admin command"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "/ic flag global | player | character - then a variable name and a value (or clear) - sets or clears a variable outside the editor. (temp is editor-only, since it lives only for a run.)"; }
+}

@@ -1,0 +1,46 @@
+$Common = "../../Common.ui";
+
+$Common.@PageOverlay {}
+
+$Common.@DecoratedContainer {
+    Anchor: (Width: 1000, Height: 640);
+
+    #Title {
+        Group {
+            LayoutMode: Center;
+            Anchor: (Full: 0);
+            $Common.@Title { @Text = "Interactive Characters - Guide"; }
+        }
+    }
+
+    #Content {
+        LayoutMode: Left;
+
+        Group #TopicList {
+            Anchor: (Width: 210);
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $Common.@DefaultScrollbarStyle;
+            Padding: (Right: 10);
+        }
+
+        Group #ContentArea {
+            FlexWeight: 1;
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $Common.@DefaultScrollbarStyle;
+            Padding: (Left: 15, Right: 5);
+
+            Group {
+                LayoutMode: Left;
+                Anchor: (Height: 26, Bottom: 12);
+                Label #TopicTitle {
+                    Style: (RenderUppercase: true, RenderBold: true, FontSize: 20, TextColor: $Common.@ColorDefault);
+                    MaskTexturePath: $Common.@TextHighlightGradientMask;
+                }
+            }
+
+            Group #TopicContent { LayoutMode: Top; }
+        }
+    }
+}
+
+$Common.@BackButton {}

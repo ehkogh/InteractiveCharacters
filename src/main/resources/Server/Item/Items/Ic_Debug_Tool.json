@@ -1,0 +1,27 @@
+{
+  "TranslationProperties": {
+    "Name": "interactivecharacters_items.debug_tool.name",
+    "Description": "interactivecharacters_items.debug_tool.desc"
+  },
+  "Icon": "Icons/ItemsGenerated/Media_RemoteControl.png",
+  "Model": "Items/Remote_Controller.blockymodel",
+  "Texture": "Items/Remote_Controller_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "Categories": [
+    "Tool.BuilderTool"
+  ],
+  "SubCategory": "BasicTools",
+  "MaxStack": 1,
+  "Quality": "Developer",
+  "Interactions": {
+    "Secondary": "Ic_Debug_Tool"
+  },
+  "InteractionConfig": {
+    "DebugOutlines": true,
+    "UseDistance": {
+      "Adventure": 128,
+      "Creative": 128
+    },
+    "AllEntities": true
+  }
+}

@@ -1,0 +1,23 @@
+$Common = "../../Common.ui";
+
+Group { LayoutMode: Top;
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Nodes are the building blocks of a trigger's graph. Each runs, then continues to the node you pick in \"Then continue to\" (branches pick one of two ways)."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Flow"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Dialogue - speaker + text + clickable choices that branch the conversation."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Branch (if) - check a condition, continue one of two ways (if true / if false)."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Combo - fire several nodes at once, then continue."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Wait - pause the graph, then continue after a delay."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Run function - run a saved, named node tree inline, then continue (make one by exporting a tree)."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Effects"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Command - run a console command (as the player or the server)."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Give item / Remove item - hand the player items, or take them away.   • Held item - set the NPC's held hotbar slot."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Variable - set / add / subtract / clear a scoped variable.   • Math - compute with variables (add, multiply, random, …) into a result variable."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Animation - play / stop an animation.   • Sound - play a sound at the NPC."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Component - add / set / remove an ECS component at runtime (Set uses raw JSON from the Components tab)."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Movement"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Navigate - walk forward or to a position / player / trigger volume.   • Stop - interrupt movement / routines."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Set role - switch the NPC's brain (Controllable / Wander / Original) at runtime."; }
+}

@@ -1,0 +1,17 @@
+$Common = "../../Common.ui";
+
+Group { LayoutMode: Top;
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Many node fields reference game assets by id. The editor helps you pick them."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Pickers"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Animation & Sound - a searchable dropdown of the model's animations / the game's sound events, plus \"(Other)\" to type a custom / modded id."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Component - a live dropdown of component types on the NPC."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Held item - a dropdown of the NPC's current hotbar slots."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Item ids"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Give item takes the exact item id (the game's internal asset name)."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "Tip: ids are case-sensitive and use Underscore_Case."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Placeholders"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Most text fields expand placeholders: %player% = the player's name, and %player:gold% / %character:mood% / %global:x% / %temp:x% = a scoped variable's value."; }
+}

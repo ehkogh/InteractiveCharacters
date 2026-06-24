@@ -1,0 +1,34 @@
+{
+  "Comment": "Interactive Characters — controllable movement role. Has legs (a Walk motion controller) but NO autonomous brain: it idles until a transient path is set on it (the Navigate node calls PathManager.setTransientPath), then walks that path. Assign this role to a character NPC so the Navigate node can actually move it.",
+  "Type": "Generic",
+  "Appearance": "Mannequin",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 4,
+      "Gravity": 10,
+      "MaxFallSpeed": 20,
+      "Acceleration": 10,
+      "MaxClimbHeight": 1
+    }
+  ],
+  "MaxHealth": { "Compute": "MaxHealth" },
+  "Parameters": {
+    "MaxHealth": { "Value": 100, "Description": "Max health for the NPC" }
+  },
+  "Instructions": [
+    {
+      "Instructions": [
+        {
+          "Sensor": { "Type": "Path", "PathType": "TransientPath" },
+          "BodyMotion": { "Type": "Path" }
+        },
+        {
+          "Sensor": { "Type": "Any" },
+          "BodyMotion": { "Type": "Nothing" }
+        }
+      ]
+    }
+  ],
+  "NameTranslationKey": "server.npcRoles.Ic_Controllable.name"
+}

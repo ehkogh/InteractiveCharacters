@@ -1,0 +1,7 @@
+{
+	"Comment": "Interactive Characters — 'sprint' move-speed boost. Applied by the Navigate node when its speed is set to Sprint; infinite (cleared when the NPC navigates at a different speed). Multiplies the role's MaxWalkSpeed.",
+	"Infinite": true,
+	"ApplicationEffects": {
+		"HorizontalSpeedMultiplier": 2.4
+	}
+}

@@ -1,0 +1,15 @@
+$Common = "../../Common.ui";
+
+Group { LayoutMode: Top;
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "A trigger decides WHEN an NPC's nodes run. An NPC can have any number of triggers; each owns its own node graph."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Trigger types"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Use (F) - fires when a player presses F (Use) on the NPC. The classic talk / interact trigger."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Proximity - fires when a player enters the NPC's range. Set the radius + per-player cooldown."; }
+    Label { Anchor: (Bottom: 12); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Loop - fires every few seconds while a player is near: the NPC's autonomous \"think\" tick. Use it to chase, patrol, or react."; }
+
+    Label { Anchor: (Height: 20, Bottom: 6); Style: (FontSize: 14, RenderBold: true, TextColor: #D4AF37); Text: "Entry rules"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #C8D4E6, Wrap: true); Text: "Rules gate a trigger - ALL must pass for it to fire. Add them in the trigger's settings."; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "• Variable (is set / ==, !=, >, <, >=, <=)   • Has item   • Permission   • Random chance"; }
+    Label { Anchor: (Bottom: 4); Style: (FontSize: 13, TextColor: #AFC2C3, Wrap: true); Text: "Example: a Loop trigger with a distance + line-of-sight rule = \"only act when the player is close and visible.\""; }
+}
