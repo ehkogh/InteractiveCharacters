@@ -25,8 +25,15 @@ public final class UpdateChecker {
     private static final Object CACHE_LOCK = new Object();
     @Nullable
     private static volatile Cached cached;
+    @Nullable
+    private static volatile String availableVersion;
 
     private UpdateChecker() {
+    }
+
+    @Nullable
+    public static String availableUpdate() {
+        return availableVersion;
     }
 
     public static void checkForUpdatesAsync(@Nonnull HytaleLogger logger, @Nullable String currentVersion) {
@@ -40,11 +47,12 @@ public final class UpdateChecker {
                     return;
                 }
                 if (isNewer(currentVersion, remote)) {
+                    availableVersion = remote;
                     logger.at(Level.INFO).log(
                         "Interactive Characters update available: %s (you have %s). Download: %s",
                         remote, currentVersion, RELEASES_URL);
                 } else {
-                    logger.at(Level.INFO).log("Interactive Characters is up to date (%s).", currentVersion);
+                    availableVersion = null;
                 }
             } catch (Exception e) {
                 ((HytaleLogger.Api) logger.at(Level.FINE).withCause(e)).log("Update check failed.");

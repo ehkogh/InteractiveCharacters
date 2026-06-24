@@ -50,6 +50,7 @@ import com.hypixel.hytale.server.npc.NPCPlugin;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.systems.RoleChangeSystem;
 import dev.ehko.interactivecharacters.InteractiveCharactersPlugin;
+import dev.ehko.interactivecharacters.UpdateChecker;
 import dev.ehko.interactivecharacters.inspect.ComponentFields;
 import dev.ehko.interactivecharacters.inspect.NpcInspection;
 import dev.ehko.interactivecharacters.model.InteractionProfile;
@@ -108,6 +109,7 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
     private String modal = "none";
     private boolean quickstartChecked = false;
     private boolean pendingQuickstart = false;
+    private boolean updateChecked = false;
     private final List<Toast> toasts = new ArrayList<>();
     private int toastGen = 0;
     @Nullable private World pageWorld;
@@ -186,6 +188,15 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
                 pendingQuickstart = needsQs;
             } else if (needsQs) {
                 modal = "quickstart";
+            }
+        }
+
+        if (!updateChecked) {
+            updateChecked = true;
+            String update = UpdateChecker.availableUpdate();
+            if (update != null) {
+                queueToast(Message.raw("Interactive Characters v" + update + " is available! Update from GitHub releases."),
+                    NotificationStyle.Success);
             }
         }
 
@@ -3231,11 +3242,15 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
     }
 
     private void note(@Nonnull PlayerRef pr, @Nonnull Message msg, @Nonnull NotificationStyle style) {
-        toasts.add(0, new Toast(msg, style, ++toastGen));
-        while (toasts.size() > MAX_TOASTS) toasts.remove(toasts.size() - 1);
+        queueToast(msg, style);
         UICommandBuilder ui = new UICommandBuilder();
         renderToasts(ui);
         sendUpdate(ui, false);
+    }
+
+    private void queueToast(@Nonnull Message msg, @Nonnull NotificationStyle style) {
+        toasts.add(0, new Toast(msg, style, ++toastGen));
+        while (toasts.size() > MAX_TOASTS) toasts.remove(toasts.size() - 1);
         int gen = toastGen;
         World w = this.pageWorld;
         if (w != null) {
