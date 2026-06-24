@@ -179,7 +179,20 @@ public final class InteractiveCharactersPlugin extends JavaPlugin {
         data.load();
         EditableUi.install(getDataDirectory());
         getCommandRegistry().registerCommand(new IcCommand());
+        UpdateChecker.checkForUpdatesAsync(LOGGER, manifestVersion());
         LOGGER.at(Level.INFO).log("InteractiveCharacters started (/ic command registered)");
+    }
+
+    @Nullable
+    private String manifestVersion() {
+        try (java.io.InputStream in = getClass().getResourceAsStream("/manifest.json")) {
+            if (in == null) return null;
+            String json = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"Version\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+            return m.find() ? m.group(1) : null;
+        } catch (java.io.IOException e) {
+            return null;
+        }
     }
 
     public int reloadUi() {
