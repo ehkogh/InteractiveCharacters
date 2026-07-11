@@ -1,7 +1,7 @@
 {
   "Group": "dev.ehko",
   "Name": "InteractiveCharacters",
-  "Version": "0.1.0",
+  "Version": "0.1.2",
   "Description": "In-game admin toolkit to make any NPC interactive: right-click editor, rule-based interactions, and dialogue trees.",
   "Authors": [
     { "Name": "ehko" }

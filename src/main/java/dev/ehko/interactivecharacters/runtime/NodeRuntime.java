@@ -5,6 +5,8 @@ import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import dev.ehko.interactivecharacters.InteractiveCharactersPlugin;
+import dev.ehko.interactivecharacters.condition.ConditionModule;
+import dev.ehko.interactivecharacters.condition.ConditionRegistry;
 import dev.ehko.interactivecharacters.model.Node;
 import dev.ehko.interactivecharacters.model.NodeGraph;
 import dev.ehko.interactivecharacters.model.RuleSpec;
@@ -272,7 +274,10 @@ public final class NodeRuntime {
             case "var_lt" -> varCmp(ctx, value, value2) < 0;
             case "var_gte" -> varCmp(ctx, value, value2) >= 0;
             case "var_lte" -> varCmp(ctx, value, value2) <= 0;
-            default -> true;
+            default -> {
+                ConditionModule c = ConditionRegistry.get(condition);
+                yield c == null || c.test(ctx, value, value2);
+            }
         };
     }
 

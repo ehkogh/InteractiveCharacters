@@ -742,58 +742,94 @@ Group #RuleModal {
     }
     Group { Anchor: (Full: 0); LayoutMode: CenterMiddle;
         Button #RulePanel {
-            Anchor: (Width: 480, Height: 432);
+            Anchor: (Width: 860, Height: 560);
             Style: ( Default: (Background: #00000000), Hovered: (Background: #00000000), Pressed: (Background: #00000000) );
-            Group {
-                Anchor: (Full: 0);
-                Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
-                LayoutMode: Top; Padding: (Full: 22);
-                Label #RuleModalTitle { Anchor: (Height: 24, Bottom: 6); Style: (RenderBold: true, FontSize: 16, TextColor: #D4AF37); Text: "New entry rule"; }
-                Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 12); }
+            Group { Anchor: (Full: 0); LayoutMode: Left;
 
-                Label { Anchor: (Height: 15, Bottom: 6); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Condition type"; }
-                Group { Anchor: (Height: 32, Bottom: 14); LayoutMode: Left;
-                    Button #RuleCatVar { FlexWeight: 1; Anchor: (Right: 6); Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
-                        Label #RuleCatVarLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Variable"; } }
-                    Button #RuleCatItem { FlexWeight: 1; Anchor: (Right: 6); Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
-                        Label #RuleCatItemLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Item"; } }
-                    Button #RuleCatPerm { FlexWeight: 1; Anchor: (Right: 6); Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
-                        Label #RuleCatPermLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Permission"; } }
-                    Button #RuleCatChance { FlexWeight: 1; Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
-                        Label #RuleCatChanceLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Chance"; } }
-                }
-
-                Group #RuleFormVar { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
-                    Group { Anchor: (Height: 30, Bottom: 8); LayoutMode: Left;
-                        Label { Anchor: (Width: 70); Style: (FontSize: 12, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Scope"; }
-                        DropdownBox #RuleScope { FlexWeight: 1; Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; }
+                Group {
+                    Anchor: (Width: 500, Right: 14, Top: 0, Bottom: 0);
+                    Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                    LayoutMode: Top; Padding: (Full: 18);
+                    Label { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #AFC2C3, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "ADD ENTRY RULE"; }
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 8); }
+                    CompactTextField #RuleSearch {
+                        Anchor: (Height: 30, Bottom: 8);
+                        CollapsedWidth: 34;
+                        ExpandedWidth: 320;
+                        PlaceholderText: "Search";
+                        Style: (FontSize: 14, TextColor: #C8D4E6);
+                        PlaceholderStyle: (TextColor: #3D5A85, RenderUppercase: true, FontSize: 13);
+                        Padding: (Horizontal: 12, Left: 34);
+                        Decoration: (
+                            Default: (
+                                Icon: (Texture: "../../Common/SearchIcon.png", Width: 16, Height: 16, Offset: 9),
+                                ClearButtonStyle: (
+                                    Texture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.3)),
+                                    HoveredTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.5)),
+                                    PressedTexture: (TexturePath: "../../Common/ClearInputIcon.png", Color: #FFFFFF(0.4)),
+                                    Width: 16, Height: 16, Side: Right, Offset: 10
+                                )
+                            )
+                        );
                     }
-                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Variable name"; }
-                    $Common.@TextField #RuleName { @Anchor = Anchor(Height: 30, Bottom: 10); PlaceholderText: "e.g. gold  |  quest_stage"; }
-                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Condition"; }
-                    DropdownBox #RuleOp { Anchor: (Height: 30, Bottom: 10); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
-                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Compare value  (for ==, >, <, …)"; }
-                    $Common.@TextField #RuleCompare { @Anchor = Anchor(Height: 30); PlaceholderText: "e.g. 50  |  intro"; }
-                }
-                Group #RuleFormItem { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
-                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Item id"; }
-                    $Common.@TextField #RuleItemId { @Anchor = Anchor(Height: 30, Bottom: 10); PlaceholderText: "e.g. Iron_Sword"; }
-                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Minimum count"; }
-                    $Common.@TextField #RuleItemCount { @Anchor = Anchor(Width: 100, Height: 30); PlaceholderText: "1"; }
-                }
-                Group #RuleFormPerm { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
-                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Permission node"; }
-                    $Common.@TextField #RulePerm { @Anchor = Anchor(Height: 30); PlaceholderText: "e.g. my.perm.node"; }
-                }
-                Group #RuleFormChance { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
-                    Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Chance to pass (%)"; }
-                    $Common.@TextField #RuleChance { @Anchor = Anchor(Width: 100, Height: 30); PlaceholderText: "25"; }
+                    Group { Anchor: (Height: 30, Bottom: 10); LayoutMode: Left;
+                        Button #RuleTabBuiltin { FlexWeight: 1; Anchor: (Right: 6); Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
+                            Label #RuleTabBuiltinLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Built-in"; } }
+                        Button #RuleTabPlugin { FlexWeight: 1; Style: ( Default: (Background: #1A2333), Hovered: (Background: #26334A), Pressed: (Background: #141C29) );
+                            Label #RuleTabPluginLabel { Anchor: (Full: 0); Style: (FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Plugins"; } }
+                    }
+                    Group #RuleGrid { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $Common.@DefaultScrollbarStyle; Padding: (Right: 6); }
+                    Label #RuleGridEmpty { Anchor: (Height: 16, Top: 4); Style: (FontSize: 11, TextColor: #6E7C92); Text: "No matching conditions."; Visible: false; }
                 }
 
-                Group { FlexWeight: 1; }
-                Group { Anchor: (Height: 44); LayoutMode: Left;
-                    $Common.@SecondaryTextButton #RuleCancel { @Text = "Cancel"; @Anchor = Anchor(Right: 8); FlexWeight: 1; }
-                    $Common.@TextButton #RuleCommit { @Text = "Save rule"; @Anchor = Anchor(); FlexWeight: 1; }
+                Group {
+                    FlexWeight: 1; Anchor: (Top: 0, Bottom: 0);
+                    Background: #16212F(0.99); OutlineColor: #2A3A55; OutlineSize: 2;
+                    LayoutMode: Top; Padding: (Full: 18);
+                    Label #RuleDetailTitle { Anchor: (Height: 26, Bottom: 4); Style: (RenderBold: true, FontSize: 14, TextColor: #D4AF37, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Variable"; }
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 12); }
+                    Group { Anchor: (Height: 56, Bottom: 10); LayoutMode: CenterMiddle;
+                        ItemGrid #RuleDetailIcon { Anchor: (Width: 52, Height: 52); SlotsPerRow: 1; Style: ( SlotSize: 52, SlotIconSize: 46, SlotSpacing: 0 ); }
+                    }
+                    Group #RuleDetailDesc { Anchor: (Height: 52, Bottom: 8); LayoutMode: Top; }
+                    Group { Background: #393426(0.5); Anchor: (Height: 1, Bottom: 10); }
+
+                    Group #RuleFormVar { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
+                        Group { Anchor: (Height: 30, Bottom: 8); LayoutMode: Left;
+                            Label { Anchor: (Width: 70); Style: (FontSize: 12, TextColor: #96A9BE, VerticalAlignment: Center); Text: "Scope"; }
+                            DropdownBox #RuleScope { FlexWeight: 1; Anchor: (Height: 30); Style: $Common.@DefaultDropdownBoxStyle; }
+                        }
+                        Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Variable name"; }
+                        $Common.@TextField #RuleName { @Anchor = Anchor(Height: 30, Bottom: 10); PlaceholderText: "e.g. gold  |  quest_stage"; }
+                        Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Condition"; }
+                        DropdownBox #RuleOp { Anchor: (Height: 30, Bottom: 10); Style: (...$Common.@DefaultDropdownBoxStyle, PanelAlign: Top); }
+                        Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Compare value  (for ==, >, <, …)"; }
+                        $Common.@TextField #RuleCompare { @Anchor = Anchor(Height: 30); PlaceholderText: "e.g. 50  |  intro"; }
+                    }
+                    Group #RuleFormItem { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
+                        Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Item id"; }
+                        $Common.@TextField #RuleItemId { @Anchor = Anchor(Height: 30, Bottom: 10); PlaceholderText: "e.g. Iron_Sword"; }
+                        Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Minimum count"; }
+                        $Common.@TextField #RuleItemCount { @Anchor = Anchor(Width: 100, Height: 30); PlaceholderText: "1"; }
+                    }
+                    Group #RuleFormPerm { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
+                        Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Permission node"; }
+                        $Common.@TextField #RulePerm { @Anchor = Anchor(Height: 30); PlaceholderText: "e.g. my.perm.node"; }
+                    }
+                    Group #RuleFormChance { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
+                        Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Chance to pass (%)"; }
+                        $Common.@TextField #RuleChance { @Anchor = Anchor(Width: 100, Height: 30); PlaceholderText: "25"; }
+                    }
+                    Group #RuleFormPlugin { Anchor: (Height: 200); LayoutMode: Top; Visible: false;
+                        Label #RulePluginVal1Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Value"; }
+                        $Common.@TextField #RulePluginVal1 { @Anchor = Anchor(Height: 30, Bottom: 10); }
+                        Label #RulePluginVal2Label { Anchor: (Height: 15, Bottom: 4); Style: (FontSize: 12, TextColor: #96A9BE); Text: "Value 2"; Visible: false; }
+                        $Common.@TextField #RulePluginVal2 { @Anchor = Anchor(Height: 30); Visible: false; }
+                    }
+
+                    Group { FlexWeight: 1; }
+                    Button #RuleCommit { Anchor: (Height: 40); Style: ( Default: (Background: #2E7D46), Hovered: (Background: #3A9657), Pressed: (Background: #246138) );
+                        Label { Anchor: (Full: 0); Style: (FontSize: 14, RenderBold: true, TextColor: #FFFFFF, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "+  Add rule"; } }
                 }
             }
         }

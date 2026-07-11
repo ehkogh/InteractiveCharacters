@@ -51,6 +51,8 @@ import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.systems.RoleChangeSystem;
 import dev.ehko.interactivecharacters.InteractiveCharactersPlugin;
 import dev.ehko.interactivecharacters.UpdateChecker;
+import dev.ehko.interactivecharacters.condition.ConditionModule;
+import dev.ehko.interactivecharacters.condition.ConditionRegistry;
 import dev.ehko.interactivecharacters.inspect.ComponentFields;
 import dev.ehko.interactivecharacters.inspect.NpcInspection;
 import dev.ehko.interactivecharacters.model.InteractionProfile;
@@ -113,14 +115,18 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
     private final List<Toast> toasts = new ArrayList<>();
     private int toastGen = 0;
     @Nullable private World pageWorld;
+    private volatile boolean closed = false;
     private static final long TOAST_MS = 4000;
     private static final int MAX_TOASTS = 4;
 
     private record Toast(Message msg, NotificationStyle style, int gen) {}
-    private String ruleCat = "variable";
+    private String ruleModalTab = "builtin";
+    private String ruleModalType = "variable";
+    private String ruleModalSearch = "";
     private int ruleEditIndex = -1;
     private String rmScope = "player", rmName = "", rmOp = "set", rmCompare = "";
     private String rmItem = "", rmCount = "", rmPerm = "", rmChance = "";
+    private String rmVal1 = "", rmVal2 = "";
     private String nodeModalTab = "builtin";
     private String nodeModalType = "dialogue";
     private String nodeModalSearch = "";
@@ -241,6 +247,7 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
 
     @Override
     public void onDismiss(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        closed = true;
         if (rangeDisplayShown) {
             clearRangeDisplay();
             rangeDisplayShown = false;
@@ -656,16 +663,121 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
                    .append(Data.KEY_LOOP_INTERVAL, "#TrigInterval.Value");
     }
 
+    /** Built-in condition tiles for the add-rule modal: type, label, border color, wool item icon, description. */
+    private static final String[][] RULE_TILES = {
+        { "variable",   "Variable",   "#5BD5D5", "Cloth_Block_Wool_Cyan",   "Check a scoped variable: is set, equals, greater than, and so on." },
+        { "item",       "Item",       "#5BD580", "Cloth_Block_Wool_Green",  "Require the player to hold at least N of an item." },
+        { "permission", "Permission", "#A86BE0", "Cloth_Block_Wool_Purple", "Require the player to have a permission node." },
+        { "chance",     "Chance",     "#E0D56B", "Cloth_Block_Wool_Yellow", "Pass a set percentage of the time (randomly)." } };
+
+    @Nullable
+    private static String[] ruleBuiltinTile(@Nonnull String type) {
+        for (String[] r : RULE_TILES) if (r[0].equals(type)) return r;
+        return null;
+    }
+
+    /** Tile metadata {type,label,color,icon,description} for a condition type: built-in tile, else a registered condition's own. */
+    @Nullable
+    private static String[] ruleTileMeta(@Nonnull String type) {
+        String[] b = ruleBuiltinTile(type);
+        if (b != null) return b;
+        ConditionModule c = ConditionRegistry.get(type);
+        if (c != null) return new String[]{ c.id(), c.label(), c.color(), c.icon(), c.description() };
+        return null;
+    }
+
+    private static boolean isBuiltinRuleType(@Nonnull String type) {
+        return ruleBuiltinTile(type) != null;
+    }
+
+    @Nonnull
+    private static String ruleTypeLabel(@Nonnull String type) {
+        String[] m = ruleTileMeta(type);
+        return m != null ? m[1] : cap(type);
+    }
+
+    @Nonnull
+    private static String ruleTypeDescription(@Nonnull String type) {
+        String[] m = ruleTileMeta(type);
+        return m != null ? m[4] : "Custom condition added by a plugin.";
+    }
+
+    @Nonnull
+    private static String ruleTypeIcon(@Nonnull String type) {
+        String[] m = ruleTileMeta(type);
+        return m != null ? m[3] : "Cloth_Block_Wool_Gray";
+    }
+
+    @Nonnull
+    private static List<String> pluginRuleTypes() {
+        List<String> out = new ArrayList<>();
+        for (ConditionModule c : ConditionRegistry.all()) out.add(c.id());
+        out.sort(String.CASE_INSENSITIVE_ORDER);
+        return out;
+    }
+
+    private static boolean ruleMatch(@Nonnull String type, @Nonnull String q) {
+        return type.toLowerCase().contains(q) || ruleTypeLabel(type).toLowerCase().contains(q);
+    }
+
     private void buildRuleModal(@Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events) {
-        ui.set("#RuleModalTitle.Text", ruleEditIndex >= 0 ? "Edit entry rule" : "New entry rule");
-        setCatLabel(ui, "#RuleCatVarLabel", "Variable", "variable".equals(ruleCat));
-        setCatLabel(ui, "#RuleCatItemLabel", "Item", "item".equals(ruleCat));
-        setCatLabel(ui, "#RuleCatPermLabel", "Permission", "permission".equals(ruleCat));
-        setCatLabel(ui, "#RuleCatChanceLabel", "Chance", "chance".equals(ruleCat));
-        ui.set("#RuleFormVar.Visible", "variable".equals(ruleCat));
-        ui.set("#RuleFormItem.Visible", "item".equals(ruleCat));
-        ui.set("#RuleFormPerm.Visible", "permission".equals(ruleCat));
-        ui.set("#RuleFormChance.Visible", "chance".equals(ruleCat));
+        ui.set("#RuleSearch.Value", ruleModalSearch);
+        bind(events, CustomUIEventBindingType.ValueChanged, "#RuleSearch",
+            EventData.of(Data.KEY_ACTION, Data.ACTION_RULE_SEARCH).append(Data.KEY_RA_SEARCH, "#RuleSearch.Value"));
+        bind(events, CustomUIEventBindingType.Activating, "#RuleBackdrop", EventData.of(Data.KEY_ACTION, Data.ACTION_CLOSE_MODAL));
+        bind(events, CustomUIEventBindingType.Activating, "#RuleTabBuiltin", EventData.of(Data.KEY_ACTION, Data.ACTION_RULE_TAB).append(Data.KEY_RA_TAB, "builtin"));
+        bind(events, CustomUIEventBindingType.Activating, "#RuleTabPlugin", EventData.of(Data.KEY_ACTION, Data.ACTION_RULE_TAB).append(Data.KEY_RA_TAB, "plugin"));
+        renderRuleAddDynamic(ui, events);
+    }
+
+    private void renderRuleAddDynamic(@Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events) {
+        setCatLabel(ui, "#RuleTabBuiltinLabel", "Built-in", "builtin".equals(ruleModalTab));
+        setCatLabel(ui, "#RuleTabPluginLabel", "Plugins", "plugin".equals(ruleModalTab));
+
+        ui.set("#RuleDetailTitle.Text", ruleModalType.isEmpty() ? "-" : ruleTypeLabel(ruleModalType));
+        ui.clear("#RuleDetailDesc");
+        for (String line : wrapText(ruleTypeDescription(ruleModalType), 40)) {
+            ui.appendInline("#RuleDetailDesc",
+                "Label { Anchor: (Height: 16, Bottom: 2); Style: (FontSize: 12, TextColor: #96A9BE); Text: \"" + esc(line) + "\"; }");
+        }
+        ui.set("#RuleDetailIcon.Slots", new ItemGridSlot[]{ new ItemGridSlot(new ItemStack(ruleTypeIcon(ruleModalType), 1)) });
+
+        ui.clear("#RuleGrid");
+        String q = ruleModalSearch.trim().toLowerCase();
+        List<String> builtin = new ArrayList<>();
+        for (String[] r : RULE_TILES) builtin.add(r[0]);
+        List<String> plugin = pluginRuleTypes();
+        int shown;
+        if (!q.isEmpty()) {
+            List<String> all = new ArrayList<>();
+            for (String t : builtin) if (ruleMatch(t, q)) all.add(t);
+            for (String t : plugin) if (ruleMatch(t, q)) all.add(t);
+            for (int i = 0; i < all.size(); i++) appendRuleRow(ui, events, i, all.get(i));
+            shown = all.size();
+        } else if ("plugin".equals(ruleModalTab)) {
+            for (int i = 0; i < plugin.size(); i++) appendRuleRow(ui, events, i, plugin.get(i));
+            shown = plugin.size();
+        } else {
+            appendRuleGrid(ui, events, builtin);
+            shown = builtin.size();
+        }
+        ui.set("#RuleGridEmpty.Visible", shown == 0);
+        ui.set("#RuleGridEmpty.Text", "plugin".equals(ruleModalTab) && q.isEmpty() ? "No plugin conditions are registered yet." : "No matching conditions.");
+
+        renderRuleForm(ui, events);
+    }
+
+    private void renderRuleForm(@Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events) {
+        boolean var = "variable".equals(ruleModalType);
+        boolean item = "item".equals(ruleModalType);
+        boolean perm = "permission".equals(ruleModalType);
+        boolean chance = "chance".equals(ruleModalType);
+        boolean plugin = !var && !item && !perm && !chance;
+        ui.set("#RuleFormVar.Visible", var);
+        ui.set("#RuleFormItem.Visible", item);
+        ui.set("#RuleFormPerm.Visible", perm);
+        ui.set("#RuleFormChance.Visible", chance);
+        ui.set("#RuleFormPlugin.Visible", plugin);
 
         List<DropdownEntryInfo> scopes = new ArrayList<>();
         for (String[] s : FLAG_SCOPES) scopes.add(new DropdownEntryInfo(LocalizableString.fromString(s[1]), s[0]));
@@ -682,21 +794,76 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
         ui.set("#RulePerm.Value", rmPerm);
         ui.set("#RuleChance.Value", rmChance);
 
-        bind(events, CustomUIEventBindingType.Activating, "#RuleBackdrop", EventData.of(Data.KEY_ACTION, Data.ACTION_CLOSE_MODAL));
-        bind(events, CustomUIEventBindingType.Activating, "#RuleCancel", EventData.of(Data.KEY_ACTION, Data.ACTION_CLOSE_MODAL));
-        bind(events, CustomUIEventBindingType.Activating, "#RuleCatVar", EventData.of(Data.KEY_ACTION, Data.ACTION_RULE_CAT).append(Data.KEY_RULE_CAT, "variable"));
-        bind(events, CustomUIEventBindingType.Activating, "#RuleCatItem", EventData.of(Data.KEY_ACTION, Data.ACTION_RULE_CAT).append(Data.KEY_RULE_CAT, "item"));
-        bind(events, CustomUIEventBindingType.Activating, "#RuleCatPerm", EventData.of(Data.KEY_ACTION, Data.ACTION_RULE_CAT).append(Data.KEY_RULE_CAT, "permission"));
-        bind(events, CustomUIEventBindingType.Activating, "#RuleCatChance", EventData.of(Data.KEY_ACTION, Data.ACTION_RULE_CAT).append(Data.KEY_RULE_CAT, "chance"));
+        if (plugin) {
+            ConditionModule c = ConditionRegistry.get(ruleModalType);
+            ui.set("#RulePluginVal1Label.Text", c != null ? c.valueLabel() : "Value");
+            ui.set("#RulePluginVal1.Value", rmVal1);
+            boolean hasV2 = c != null && !c.value2Label().isBlank();
+            ui.set("#RulePluginVal2Label.Visible", hasV2);
+            ui.set("#RulePluginVal2.Visible", hasV2);
+            if (hasV2) {
+                ui.set("#RulePluginVal2Label.Text", c.value2Label());
+                ui.set("#RulePluginVal2.Value", rmVal2);
+            }
+        }
+
         bind(events, CustomUIEventBindingType.Activating, "#RuleCommit",
             EventData.of(Data.KEY_ACTION, Data.ACTION_COMMIT_RULE)
                 .append(Data.KEY_R_SCOPE, "#RuleScope.Value").append(Data.KEY_R_NAME, "#RuleName.Value")
                 .append(Data.KEY_R_OP, "#RuleOp.Value").append(Data.KEY_R_COMPARE, "#RuleCompare.Value")
                 .append(Data.KEY_R_ITEM, "#RuleItemId.Value").append(Data.KEY_R_COUNT, "#RuleItemCount.Value")
                 .append(Data.KEY_R_PERM, "#RulePerm.Value").append(Data.KEY_R_CHANCE, "#RuleChance.Value")
+                .append(Data.KEY_RULE_VAL1, "#RulePluginVal1.Value").append(Data.KEY_RULE_VAL2, "#RulePluginVal2.Value")
                 .append(Data.KEY_TRIG_NAME, "#TrigName.Value")
                 .append(Data.KEY_PROX_RANGE, "#TrigRange.Value").append(Data.KEY_PROX_COOLDOWN, "#TrigCooldown.Value")
                 .append(Data.KEY_LOOP_INTERVAL, "#TrigInterval.Value"));
+    }
+
+    private void appendRuleGrid(@Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events, @Nonnull List<String> types) {
+        int per = 3;
+        for (int i = 0; i < types.size(); i += per) {
+            int end = Math.min(i + per, types.size());
+            StringBuilder row = new StringBuilder("Group { Anchor: (Height: 96, Bottom: 8); LayoutMode: Left; ");
+            for (int j = i; j < end; j++) {
+                String t = types.get(j);
+                String[] m = ruleTileMeta(t);
+                boolean sel = t.equals(ruleModalType);
+                row.append("Group { FlexWeight: 1; Anchor: (Height: 96, Right: 8); Background: #1A2333; OutlineColor: ")
+                   .append(sel ? "#FFFFFF" : m[2]).append("; OutlineSize: ").append(sel ? 4 : 2).append("; ")
+                   .append("Group { Anchor: (Full: 0); LayoutMode: Top; Padding: (Top: 10, Horizontal: 4); ")
+                   .append("Group { Anchor: (Height: 44, Bottom: 4); LayoutMode: CenterMiddle; ")
+                   .append("ItemGrid #RRIcon").append(j).append(" { Anchor: (Width: 44, Height: 44); SlotsPerRow: 1; Style: ( SlotSize: 44, SlotIconSize: 40, SlotSpacing: 0 ); } } ")
+                   .append("Label { Anchor: (Height: 16); Style: (FontSize: 12, RenderBold: true, TextColor: #FFFFFF, HorizontalAlignment: Center, VerticalAlignment: Center); Text: \"")
+                   .append(esc(m[1])).append("\"; } } ")
+                   .append("Button #RRType").append(j).append(" { Anchor: (Full: 0); Style: ( Default: (Background: #00000000), Hovered: (Background: #FFFFFF(0.08)), Pressed: (Background: #000000(0.12)) ); } } ");
+            }
+            for (int s = end - i; s < per; s++) row.append("Group { FlexWeight: 1; } ");
+            row.append("}");
+            ui.appendInline("#RuleGrid", row.toString());
+            for (int j = i; j < end; j++) {
+                ui.set("#RRIcon" + j + ".Slots", new ItemGridSlot[]{ new ItemGridSlot(new ItemStack(ruleTileMeta(types.get(j))[3], 1)) });
+                bind(events, CustomUIEventBindingType.Activating, "#RRType" + j,
+                    EventData.of(Data.KEY_ACTION, Data.ACTION_RULE_SELECT).append(Data.KEY_RA_TYPE, types.get(j)));
+            }
+        }
+    }
+
+    private void appendRuleRow(@Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events, int idx, @Nonnull String type) {
+        boolean sel = type.equals(ruleModalType);
+        String tag = isBuiltinRuleType(type) ? "built-in" : "plugin";
+        ui.appendInline("#RuleGrid",
+            "Group { Anchor: (Height: 34, Bottom: 6); LayoutMode: Left; Background: #1A2333(0.6); Padding: (Horizontal: 10, Vertical: 5); "
+                + "Button #RRRow" + idx + " { FlexWeight: 1; Style: ( Default: (Background: " + (sel ? "#26334A" : "#00000000") + "), Hovered: (Background: #26334A), Pressed: (Background: #141C29) ); "
+                + "Label { Anchor: (Full: 0); Padding: (Left: 4); Style: (FontSize: 13, TextColor: " + (sel ? "#FFFFFF" : "#C8D4E6") + ", VerticalAlignment: Center); Text: \"" + esc(ruleTypeLabel(type)) + "   (" + tag + ")\"; } } }");
+        bind(events, CustomUIEventBindingType.Activating, "#RRRow" + idx,
+            EventData.of(Data.KEY_ACTION, Data.ACTION_RULE_SELECT).append(Data.KEY_RA_TYPE, type));
+    }
+
+    private void refreshRuleAddModal() {
+        UICommandBuilder ui = new UICommandBuilder();
+        UIEventBuilder events = new UIEventBuilder();
+        renderRuleAddDynamic(ui, events);
+        sendUpdate(ui, events, false);
     }
 
     private static void setCatLabel(@Nonnull UICommandBuilder ui, @Nonnull String selector, @Nonnull String text, boolean active) {
@@ -721,13 +888,21 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
             case "has_item" -> "has " + (w.isEmpty() ? "1" : w) + "x " + v;
             case "permission" -> "permission '" + v + "'";
             case "chance" -> v + "% chance";
-            default -> r.condition;
+            default -> {
+                ConditionModule c = ConditionRegistry.get(r.condition);
+                if (c == null) yield r.condition;
+                String s = c.label();
+                if (!v.isEmpty()) s += ": " + v;
+                if (!w.isEmpty()) s += " / " + w;
+                yield s;
+            }
         };
     }
 
     private void resetRuleDraft() {
         rmScope = "player"; rmName = ""; rmOp = "set"; rmCompare = "";
         rmItem = ""; rmCount = ""; rmPerm = ""; rmChance = "";
+        rmVal1 = ""; rmVal2 = "";
     }
 
     private void loadRuleIntoDraft(@Nonnull RuleSpec r) {
@@ -735,8 +910,14 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
         String c = r.condition;
         String v = r.value == null ? "" : r.value;
         String w = r.value2 == null ? "" : r.value2;
+        if (ConditionRegistry.get(c) != null) {
+            ruleModalTab = "plugin";
+            ruleModalType = c; rmVal1 = v; rmVal2 = w;
+            return;
+        }
+        ruleModalTab = "builtin";
         if (c.startsWith("var_")) {
-            ruleCat = "variable";
+            ruleModalType = "variable";
             rmOp = c.substring(4);
             int i = v.indexOf(':');
             if (i > 0 && (v.startsWith("player:") || v.startsWith("character:") || v.startsWith("global:"))) {
@@ -748,23 +929,28 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
             }
             rmCompare = w;
         } else if (c.equals("flag")) {
-            ruleCat = "variable"; rmOp = "set"; rmScope = "player"; rmName = v;
+            ruleModalType = "variable"; rmOp = "set"; rmScope = "player"; rmName = v;
         } else if (c.equals("not_flag")) {
-            ruleCat = "variable"; rmOp = "unset"; rmScope = "player"; rmName = v;
+            ruleModalType = "variable"; rmOp = "unset"; rmScope = "player"; rmName = v;
         } else if (c.equals("has_item")) {
-            ruleCat = "item"; rmItem = v; rmCount = w;
+            ruleModalType = "item"; rmItem = v; rmCount = w;
         } else if (c.equals("permission")) {
-            ruleCat = "permission"; rmPerm = v;
+            ruleModalType = "permission"; rmPerm = v;
         } else if (c.equals("chance")) {
-            ruleCat = "chance"; rmChance = v;
+            ruleModalType = "chance"; rmChance = v;
         } else {
-            ruleCat = "variable";
+            ruleModalType = "variable";
         }
     }
 
     @Nonnull
     private RuleSpec composeRule(@Nonnull Data d) {
-        switch (ruleCat) {
+        if (!isBuiltinRuleType(ruleModalType)) {
+            ConditionModule c = ConditionRegistry.get(ruleModalType);
+            String v2 = (c != null && !c.value2Label().isBlank()) ? trim(d.ruleVal2) : "";
+            return new RuleSpec(ruleModalType, trim(d.ruleVal1), v2);
+        }
+        switch (ruleModalType) {
             case "item" -> {
                 String count = trim(d.rCount).isEmpty() ? "1" : trim(d.rCount);
                 return new RuleSpec("has_item", trim(d.rItem), count);
@@ -797,7 +983,7 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
     }
 
     private void commitRule(@Nonnull Data d) {
-        if ("variable".equals(ruleCat) && trim(d.rName).isEmpty()) {
+        if ("variable".equals(ruleModalType) && trim(d.rName).isEmpty()) {
             note(playerRef, Message.raw("Enter a variable name for this rule."), NotificationStyle.Warning);
             return;
         }
@@ -2641,7 +2827,7 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
             case Data.ACTION_DELETE_TRIGGER -> deleteTrigger(store, data.intType);
             case Data.ACTION_SAVE_TRIGGER -> saveTriggerSettings(data);
             case Data.ACTION_TRIG_SETTINGS -> { selectedNodeId = null; menuNodeId = null; }
-            case Data.ACTION_NEW_RULE -> { ruleEditIndex = -1; ruleCat = "variable"; resetRuleDraft(); modal = "rule"; }
+            case Data.ACTION_NEW_RULE -> { ruleEditIndex = -1; ruleModalTab = "builtin"; ruleModalType = "variable"; ruleModalSearch = ""; resetRuleDraft(); modal = "rule"; }
             case Data.ACTION_EDIT_RULE -> {
                 TriggerDef t = currentTrigger();
                 int idx = parseIntOr(data.ruleIdx, -1);
@@ -2651,7 +2837,24 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
                     modal = "rule";
                 }
             }
-            case Data.ACTION_RULE_CAT -> { if (data.ruleCat != null && !data.ruleCat.isBlank()) ruleCat = data.ruleCat; }
+            case Data.ACTION_RULE_TAB -> {
+                if (data.raTab != null && !data.raTab.isBlank()) ruleModalTab = data.raTab;
+                refreshRuleAddModal();
+                return;
+            }
+            case Data.ACTION_RULE_SELECT -> {
+                if (data.raType != null && !data.raType.isBlank() && !data.raType.equals(ruleModalType)) {
+                    ruleModalType = data.raType;
+                    resetRuleDraft();
+                }
+                refreshRuleAddModal();
+                return;
+            }
+            case Data.ACTION_RULE_SEARCH -> {
+                if (data.raSearch != null) ruleModalSearch = data.raSearch;
+                refreshRuleAddModal();
+                return;
+            }
             case Data.ACTION_COMMIT_RULE -> commitRule(data);
             case Data.ACTION_DELETE_RULE -> deleteRule(data);
             case Data.ACTION_NODE_ADD_OPEN -> {
@@ -2935,7 +3138,9 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
         static final String KEY_NEW_TRIG_TYPE = "@NewTrigType";
         static final String KEY_TRIG_NAME = "@TrigName";
         static final String KEY_RULE_IDX = "RuleIdx";
-        static final String KEY_RULE_CAT = "RuleCat";
+        static final String KEY_RA_TAB = "RaTab";
+        static final String KEY_RA_TYPE = "RaType";
+        static final String KEY_RA_SEARCH = "@RaSearch";
         static final String KEY_R_SCOPE = "@RScope";
         static final String KEY_R_NAME = "@RName";
         static final String KEY_R_OP = "@ROp";
@@ -2944,6 +3149,8 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
         static final String KEY_R_COUNT = "@RCount";
         static final String KEY_R_PERM = "@RPerm";
         static final String KEY_R_CHANCE = "@RChance";
+        static final String KEY_RULE_VAL1 = "@RVal1";
+        static final String KEY_RULE_VAL2 = "@RVal2";
         static final String KEY_MOD_PICK = "@MPickSel";
         static final String KEY_NA_TAB = "NaTab";
         static final String KEY_NA_TYPE = "NaType";
@@ -3015,7 +3222,9 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
         static final String ACTION_TRIG_SETTINGS = "trigsettings";
         static final String ACTION_NEW_RULE = "newrule";
         static final String ACTION_EDIT_RULE = "editrule";
-        static final String ACTION_RULE_CAT = "rulecat";
+        static final String ACTION_RULE_TAB = "ruletab";
+        static final String ACTION_RULE_SELECT = "rulesel";
+        static final String ACTION_RULE_SEARCH = "rulesearch";
         static final String ACTION_COMMIT_RULE = "commitrule";
         static final String ACTION_DELETE_RULE = "delrule";
         static final String ACTION_TRIG_ADD_OPEN = "taopen";
@@ -3071,7 +3280,9 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
             .append(new KeyedCodec<>(KEY_NEW_TRIG_TYPE, Codec.STRING), (d, v) -> d.newTrigType = v, d -> d.newTrigType).add()
             .append(new KeyedCodec<>(KEY_TRIG_NAME, Codec.STRING), (d, v) -> d.trigName = v, d -> d.trigName).add()
             .append(new KeyedCodec<>(KEY_RULE_IDX, Codec.STRING), (d, v) -> d.ruleIdx = v, d -> d.ruleIdx).add()
-            .append(new KeyedCodec<>(KEY_RULE_CAT, Codec.STRING), (d, v) -> d.ruleCat = v, d -> d.ruleCat).add()
+            .append(new KeyedCodec<>(KEY_RA_TAB, Codec.STRING), (d, v) -> d.raTab = v, d -> d.raTab).add()
+            .append(new KeyedCodec<>(KEY_RA_TYPE, Codec.STRING), (d, v) -> d.raType = v, d -> d.raType).add()
+            .append(new KeyedCodec<>(KEY_RA_SEARCH, Codec.STRING), (d, v) -> d.raSearch = v, d -> d.raSearch).add()
             .append(new KeyedCodec<>(KEY_R_SCOPE, Codec.STRING), (d, v) -> d.rScope = v, d -> d.rScope).add()
             .append(new KeyedCodec<>(KEY_R_NAME, Codec.STRING), (d, v) -> d.rName = v, d -> d.rName).add()
             .append(new KeyedCodec<>(KEY_R_OP, Codec.STRING), (d, v) -> d.rOp = v, d -> d.rOp).add()
@@ -3080,6 +3291,8 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
             .append(new KeyedCodec<>(KEY_R_COUNT, Codec.STRING), (d, v) -> d.rCount = v, d -> d.rCount).add()
             .append(new KeyedCodec<>(KEY_R_PERM, Codec.STRING), (d, v) -> d.rPerm = v, d -> d.rPerm).add()
             .append(new KeyedCodec<>(KEY_R_CHANCE, Codec.STRING), (d, v) -> d.rChance = v, d -> d.rChance).add()
+            .append(new KeyedCodec<>(KEY_RULE_VAL1, Codec.STRING), (d, v) -> d.ruleVal1 = v, d -> d.ruleVal1).add()
+            .append(new KeyedCodec<>(KEY_RULE_VAL2, Codec.STRING), (d, v) -> d.ruleVal2 = v, d -> d.ruleVal2).add()
             .append(new KeyedCodec<>(KEY_NA_TAB, Codec.STRING), (d, v) -> d.naTab = v, d -> d.naTab).add()
             .append(new KeyedCodec<>(KEY_NA_TYPE, Codec.STRING), (d, v) -> d.naType = v, d -> d.naType).add()
             .append(new KeyedCodec<>(KEY_NA_SEARCH, Codec.STRING), (d, v) -> d.naSearch = v, d -> d.naSearch).add()
@@ -3186,7 +3399,9 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
         public String newTrigType;
         public String trigName;
         public String ruleIdx;
-        public String ruleCat;
+        public String raTab;
+        public String raType;
+        public String raSearch;
         public String rScope;
         public String rName;
         public String rOp;
@@ -3195,6 +3410,8 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
         public String rCount;
         public String rPerm;
         public String rChance;
+        public String ruleVal1;
+        public String ruleVal2;
         public String naTab;
         public String naType;
         public String naSearch;
@@ -3242,6 +3459,7 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
     }
 
     private void note(@Nonnull PlayerRef pr, @Nonnull Message msg, @Nonnull NotificationStyle style) {
+        if (closed) return;
         queueToast(msg, style);
         UICommandBuilder ui = new UICommandBuilder();
         renderToasts(ui);
@@ -3260,6 +3478,7 @@ public final class CharacterEditorPage extends InteractiveCustomUIPage<Character
 
     private void dismissToast(int gen) {
         if (!toasts.removeIf(t -> t.gen() == gen)) return;
+        if (closed) return;
         try {
             UICommandBuilder ui = new UICommandBuilder();
             renderToasts(ui);

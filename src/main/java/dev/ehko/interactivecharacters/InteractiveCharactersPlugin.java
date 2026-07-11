@@ -3,6 +3,11 @@ package dev.ehko.interactivecharacters;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
+import com.hypixel.hytale.protocol.packets.interface_.Page;
+import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.server.core.entity.entities.player.pages.CustomUIPage;
+import com.hypixel.hytale.server.core.entity.entities.player.pages.PageManager;
+import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
@@ -179,8 +184,28 @@ public final class InteractiveCharactersPlugin extends JavaPlugin {
         data.load();
         EditableUi.install(getDataDirectory());
         getCommandRegistry().registerCommand(new IcCommand());
+        getEventRegistry().register(PlayerDisconnectEvent.class, this::onPlayerDisconnect);
         UpdateChecker.checkForUpdatesAsync(LOGGER, manifestVersion());
         LOGGER.at(Level.INFO).log("InteractiveCharacters started (/ic command registered)");
+    }
+
+    /** Close any open Interactive Characters page when its player leaves, so it can't linger or leak. */
+    private void onPlayerDisconnect(@Nonnull PlayerDisconnectEvent event) {
+        try {
+            Ref<EntityStore> ref = event.getPlayerRef().getReference();
+            if (ref == null || !ref.isValid()) return;
+            Store<EntityStore> store = ref.getStore();
+            if (store == null) return;
+            Player player = store.getComponent(ref, Player.getComponentType());
+            if (player == null) return;
+            PageManager pages = player.getPageManager();
+            CustomUIPage page = pages.getCustomPage();
+            if (page != null && page.getClass().getName().startsWith("dev.ehko.interactivecharacters.")) {
+                pages.setPage(ref, store, Page.None);
+            }
+        } catch (Exception e) {
+            LOGGER.at(Level.FINE).log("Could not close editor UI on disconnect: %s", e.getMessage());
+        }
     }
 
     @Nullable

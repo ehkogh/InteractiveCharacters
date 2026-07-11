@@ -6,7 +6,7 @@
 
     <groupId>dev.ehko</groupId>
     <artifactId>interactivecharacters</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.2</version>
     <packaging>jar</packaging>
 
     <name>InteractiveCharacters</name>
